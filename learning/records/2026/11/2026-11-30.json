@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-11-30",
+  "date": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.11.30 (월) — Test-time Compute Scaling",
+  "topic": "Test-time compute scaling — adapting inference effort to task difficulty",
+  "term": {
+    "en": "Test-time compute scaling",
+    "abbreviation": null,
+    "ko": "추론 시점 계산량 확대(풀이)",
+    "definition_ko": "학습을 마친 모델이 답을 생성할 때 추가 계산을 투입해 답변 품질을 개선하려는 추론 전략입니다. 가중치를 고정한 상태에서 추론 토큰을 늘리거나 여러 후보를 생성·검증하거나 앞선 답을 수정하는 방식이 있으며, 적절한 계산 배분은 모델과 과업 난이도 및 검증 수단에 따라 달라집니다.",
+    "distinction_ko": "Train-time compute는 가중치를 학습하는 데 드는 계산이고 test-time compute는 이미 학습된 모델의 요청 처리에 드는 계산입니다. 추론량 확대 자체는 재학습이 아니며 추가 계산이 항상 정확도를 높이지도 않습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Allocate inference-time compute according to task difficulty",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Allocate inference-time compute according to task difficulty",
+      "example_en": "Test-time compute scaling allocates additional computation during inference, for example by generating and checking candidate solutions without updating model weights.",
+      "translation_ko": "추론 시점 계산량 확대는 모델 가중치를 변경하지 않고 후보 해법을 생성·검사하는 등의 방식으로 추론 중 추가 계산을 투입합니다.",
+      "use_ko": "개념의 정의와 학습·추론 단계의 차이를 설명할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Generate multiple candidate solutions within a fixed budget",
+      "example_en": "For a constrained allocation problem, we would generate several feasible candidate plans within a fixed computation budget.",
+      "translation_ko": "제약이 있는 물량 배분 문제에 대해 정해진 계산 예산 내에서 실행 가능한 후보 계획을 여러 개 생성하도록 하겠습니다.",
+      "use_ko": "여러 대안을 탐색하는 설계를 제안할 때. 후보의 실행 가능 여부는 별도 검증합니다.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Refine an initial answer through sequential revisions",
+      "example_en": "The planning assistant would revise its initial allocation using feedback from earlier constraint checks.",
+      "translation_ko": "계획 어시스턴트는 이전 제약 검사의 피드백을 이용해 최초 배분안을 수정하겠습니다.",
+      "use_ko": "순차 수정이 독립적인 후보 재생성과 다른 점을 설명할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Select a candidate using explicit verification criteria",
+      "example_en": "We would select a plan only after checking it against inventory limits, delivery deadlines, and transport constraints.",
+      "translation_ko": "재고 한도, 납기 및 운송 제약에 비추어 검증한 뒤에만 계획을 선택하겠습니다.",
+      "use_ko": "후보 생성 이후의 검증 절차를 제안할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Account for the overhead of estimating task difficulty",
+      "example_en": "We would include the cost of classifying each request in the total inference budget rather than treating routing as free.",
+      "translation_ko": "요청별 난이도 분류 비용을 무시하지 않고 전체 추론 예산에 포함하겠습니다.",
+      "use_ko": "난이도 기반 라우팅을 평가할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Distinguish additional computation from a demonstrated improvement in accuracy",
+      "example_en": "We would benchmark the allocation assistant at different compute budgets before claiming that extra inference improves its accuracy.",
+      "translation_ko": "추가 추론이 정확도를 높인다고 주장하기 전에 여러 계산 예산에서 물량 배분 어시스턴트를 평가하겠습니다.",
+      "use_ko": "추론량과 실제 품질 향상을 구분할 때. 11월 27일에 제공한 Distinguish A from B 구문을 새로운 개념에 적용하는 복습.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "For Business Executives",
+      "example_en": "We would spend more processing effort on allocation cases with conflicting constraints, while keeping routine checks fast and validating the benefit before rollout.",
+      "translation_ko": "제약이 충돌하는 배분 건에 더 많은 처리 자원을 쓰고 일반 확인 업무는 빠르게 처리하되 도입 전에 효과를 검증하겠습니다.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "audience": "For Technical Teams",
+      "example_en": "We would keep model weights fixed, compare candidate search and sequential revision under matched budgets, and measure constraint satisfaction, end-to-end latency, and cost on held-out cases.",
+      "translation_ko": "모델 가중치를 고정하고 동일 계산 예산에서 후보 탐색과 순차 수정을 비교하며 별도 평가 사례로 제약 충족도, 전체 지연시간 및 비용을 측정하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 회계팀이 청구서 대사 에이전트를 운영하려 합니다. 대부분의 건은 단순 일치 확인이지만 일부는 여러 발주서에 걸친 수량·단가·세금 대조가 필요합니다. 공급업체는 모든 요청의 추론 예산을 늘리자고 제안했습니다. 실제 개선 효과는 아직 측정하지 않았습니다.",
+    "question_en": "Our invoice reconciliation agent handles both straightforward matches and complex discrepancies across multiple purchase orders. The vendor proposes increasing the reasoning budget for every request. How would you allocate inference-time compute and verify that the extra effort is worthwhile?",
+    "required_expression": "Allocate inference-time compute according to task difficulty",
+    "optional_expression_ids": [
+      "E4",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 3~5문장, 약 40~70단어 또는 30~45초로 답하세요. E1과 E4 또는 E6 중 하나만 자연스럽게 변형해 사용하세요. 단순·복잡 건의 계산 배분 차이, 후보 검증 또는 계산 예산의 한계, 정확도·응답시간·비용을 비교하는 평가 방법을 포함하세요. 미측정 개선을 보장하지 마세요. E6은 11월 27일 제공 구문의 복습입니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google DeepMind / UC Berkeley",
+      "authors": [
+        "Charlie Snell",
+        "Jaehoon Lee",
+        "Kelvin Xu",
+        "Aviral Kumar"
+      ],
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "url": "https://arxiv.org/html/2408.03314v1",
+      "type": "연구 preprint(v1)",
+      "published": "2024-08-06",
+      "updated": null,
+      "accessed_on": "2026-11-30",
+      "supports": "1·3·6·7·8절: 후보 탐색과 순차 수정, 난이도별 전략 선택, 난이도 추정 비용 및 한계"
+    },
+    {
+      "id": "S2",
+      "organization": "OpenAI",
+      "authors": [],
+      "title": "Learning to reason with LLMs",
+      "url": "https://openai.com/index/learning-to-reason-with-llms/",
+      "type": "공식 연구·평가 기술 해설(2024년 o1 공개 글)",
+      "published": "2024-09-12",
+      "updated": null,
+      "accessed_on": "2026-11-30",
+      "supports": "학습 시점과 추론 시점의 계산 구별, 다중 후보 평가 및 검증 전략, 과업별 성능 차이"
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-11-30 S1 arXiv v1 HTML의 1·3·6·7·8절과 S2 OpenAI 공식 HTML의 Evals·Coding·Human preference evaluation 및 계산량 관련 본문을 읽었습니다. S1은 실제 열람한 preprint로 표기하며 ICLR 2025 학회 서지 검색 결과는 있었으나 학회 원문 페이지 열람은 타임아웃되어 최종본을 분석하지 않았습니다. S2는 과거 o1 공개 기술 해설이며 현재 제품 지원이나 성능을 주장하지 않습니다. 수정일과 S2 개별 저자는 미확인입니다. 연구 수치를 인용하지 않았습니다. 사례 및 예문은 가상 설계 제안이며 사용자 답변·숙달을 기록하지 않았습니다. 준비 완료(ready), 전달 전(pending).",
+  "review_of": [
+    "nsi-2026-11-27"
+  ],
+  "lesson_path": "learning/lessons/2026/11/2026-11-30.md"
+}
