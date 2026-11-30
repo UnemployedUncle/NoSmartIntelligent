@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | Integrated gradients (IG) — explaining individual predictions relative to a baseline | Attribute the difference in model output to individual input features | Google Inc. / ICML (PMLR) | [학습 카드](2026/12/2026-12-01.md) | [JSON](../records/2026/12/2026-12-01.json) |
 | 2026-11-30 | Test-time compute scaling — adapting inference effort to task difficulty | Allocate inference-time compute according to task difficulty | Google DeepMind / UC Berkeley | [학습 카드](2026/11/2026-11-30.md) | [JSON](../records/2026/11/2026-11-30.json) |
 | 2026-11-29 | Semantic caching — Sunday review of context-aware response reuse | Reuse cached responses for semantically equivalent requests instead of regenerating them | AWS Database Blog | [학습 카드](2026/11/2026-11-29.md) | [JSON](../records/2026/11/2026-11-29.json) |
 | 2026-11-28 | Position bias in LLM-as-a-judge — evaluating answers independently of presentation order | Test whether the judge favors a response because of its position rather than its quality | OpenAI | [학습 카드](2026/11/2026-11-28.md) | [JSON](../records/2026/11/2026-11-28.json) |

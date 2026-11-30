@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-01",
+  "date": "2026-12-01",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026-12-01 (화) — Integrated Gradients (IG)",
+  "topic": "Integrated gradients (IG) — explaining individual predictions relative to a baseline",
+  "term": {
+    "en": "Integrated Gradients",
+    "abbreviation": "IG",
+    "ko": "적분 기울기(풀이)",
+    "definition_ko": "IG는 입력에 대해 미분 가능한 신경망의 특정 스칼라 출력을 기준 입력과 비교하여 변수별 기여도로 나누는 국소 설명 기법입니다. 기준 입력에서 관측 입력까지의 직선 경로에서 각 입력 변수에 대한 출력의 기울기를 적분하고 해당 변수의 변화량을 곱합니다. 연속성 등 원 논문의 정규성 조건 아래 기여도의 합은 두 입력 사이의 출력 차이와 같습니다.",
+    "distinction_ko": "IG는 모델의 출력이 달라진 이유를 선택한 기준 입력에 상대적으로 설명합니다. 변수의 실제 인과효과를 추정하지 않으며 기준 입력의 선택에 따라 기여도가 달라질 수 있습니다. 실제 공정 개선 효과는 별도의 안전한 실험이나 타당한 인과 분석으로 검증해야 합니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Attribute the difference in model output to individual input features",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Attribute the difference in model output to individual input features",
+      "example_en": "Integrated gradients attributes the difference in model output between a reference input and an observed input to individual features.",
+      "translation_ko": "IG는 기준 입력과 관측 입력 사이의 모델 출력 차이를 개별 변수의 기여도로 분해합니다.",
+      "use_ko": "개념을 정의할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Choose a baseline that represents a meaningful reference condition",
+      "example_en": "We would choose an observed normal-operation record from the same product and machine setting as our reference input.",
+      "translation_ko": "같은 제품과 설비 조건의 실제 정상 운전 기록을 기준 입력으로 선택하겠습니다.",
+      "use_ko": "비교의 출발점을 정할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Integrate input gradients along a straight-line path",
+      "example_en": "We would evaluate the gradient of the defect score at interpolated sensor inputs and weight the average gradient by each feature's change from the baseline.",
+      "translation_ko": "보간된 센서 입력에서 불량 점수의 기울기를 계산하고 평균 기울기에 각 변수의 기준 대비 변화량을 곱하겠습니다.",
+      "use_ko": "IG의 계산 원리를 설명할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Check that the attributions sum to the change in model output",
+      "example_en": "We would compare the sum of the signed attributions with the difference between the observed and reference defect scores.",
+      "translation_ko": "부호 있는 기여도의 합을 관측 불량 점수와 기준 불량 점수의 차이와 비교하겠습니다.",
+      "use_ko": "적분 근사의 수치적 일관성을 확인할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Distinguish model attribution from a real-world causal effect",
+      "example_en": "A large positive attribution for temperature explains part of the model's higher defect score, but does not establish that lowering temperature will reduce defects.",
+      "translation_ko": "온도의 큰 양의 기여도는 모델의 높은 불량 점수 일부를 설명하지만 온도를 낮추면 불량이 감소한다는 사실을 입증하지는 않습니다.",
+      "use_ko": "모델 설명과 공정 개입 효과를 구별할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Apply the same success criteria across trials",
+      "example_en": "We would apply the same numerical tolerance and ranking-stability criteria across trials using different plausible reference records.",
+      "translation_ko": "여러 타당한 기준 기록을 사용한 시험에 동일한 수치 오차 허용 기준과 순위 안정성 기준을 적용하겠습니다.",
+      "use_ko": "기준 입력을 바꾼 민감도 시험을 설계할 때. 11월 28일에 제공한 표현의 복습.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "Business executives",
+      "example_en": "We would explain why the model scored this production lot higher than a comparable normal lot, then use the main contributing signals to guide further investigation.",
+      "translation_ko": "비교 가능한 정상 로트보다 해당 생산 로트의 모델 점수가 높은 이유를 설명하고 주요 기여 신호를 후속 조사에 활용하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "Technical teams",
+      "example_en": "We would compute signed integrated gradients for a fixed defect-score output, check the completeness residual, and assess attribution stability across plausible baselines.",
+      "translation_ko": "고정된 불량 점수 출력에 대해 부호 있는 IG를 계산하고 완전성 잔차를 점검하며 타당한 여러 기준 입력에서 기여도의 안정성을 평가하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 공급망 팀은 주문별 배송 지연 위험을 미분 가능한 신경망으로 예측합니다. 최근 한 주문의 재고 부족 변수가 큰 양의 기여도를 보이자 담당 임원은 재고를 늘리면 지연이 반드시 줄어들 것이라고 해석합니다.",
+    "question_en": "Our delay-risk model assigns a large positive integrated gradients attribution to low inventory for this order. How would you explain what that score means, choose a meaningful reference, and decide whether increasing inventory would actually reduce delays?",
+    "required_expression": "Attribute the difference in model output to individual input features",
+    "optional_expression_ids": [
+      "E2",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 3~5문장, 40~70단어 또는 30~45초. E1을 변형하고 E2·E5·E6 중 하나만 선택하세요. 기준 입력 대비 모델 출력 차이, 비교 가능한 기준의 조건, 기여도만으로 실제 개입 효과를 확정할 수 없는 이유와 별도의 검증 방법을 포함하세요. E6은 11월 28일 표현 복습입니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google Inc. / ICML (PMLR)",
+      "authors": [
+        "Mukund Sundararajan",
+        "Ankur Taly",
+        "Qiqi Yan"
+      ],
+      "title": "Axiomatic Attribution for Deep Networks",
+      "url": "https://proceedings.mlr.press/v70/sundararajan17a/sundararajan17a.pdf",
+      "type": "peer-reviewed conference paper (ICML 2017)",
+      "published": "2017",
+      "updated": null,
+      "accessed_on": "2026-12-01",
+      "supports": "2·3·5절: 국소 기울기 포화, 직선 경로 적분, completeness 및 수치 근사, 기준 입력 선택."
+    },
+    {
+      "id": "S2",
+      "organization": "University of Washington / Microsoft Research / Distill",
+      "authors": [
+        "Pascal Sturmfels",
+        "Scott Lundberg",
+        "Su-In Lee"
+      ],
+      "title": "Visualizing the Impact of Feature Attribution Baselines",
+      "url": "https://distill.pub/2020/attribution-baselines/",
+      "type": "research article (Distill)",
+      "published": "2020-01-10",
+      "updated": null,
+      "accessed_on": "2026-12-01",
+      "supports": "A Better Understanding of Integrated Gradients, Game Theory and Missingness: 기준 입력의 의미, 기여도 해석과 기준 입력 선택에 따른 민감도."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "S1 ICML 최종 PDF 2·3·5절 본문 및 PDF 3·5쪽(0-based 2·4) 스크린샷의 수식과 기준 선택 설명 확인. S2 Distill HTML의 IG 정의, completeness, 기준 입력의 의미와 한계 관련 본문 확인. S1 게시 연도만 확인, 두 자료 수정일 미확인. 실제 연구 성능 수치는 인용하지 않았으며 예문과 업무 상황은 가상 설계. arXiv HTML 접근은 실패했으나 ICML 최종 PDF를 직접 확인하여 검증에 영향 없음.",
+  "review_of": [
+    "nsi-2026-11-28"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-01.md"
+}
