@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-01",
+  "last_lesson_date": "2026-12-02",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-02",
+      "date": "2026-12-02",
+      "topic": "Hard-negative mining — selecting challenging training examples for dense retrieval",
+      "core_expression": "Select challenging but genuinely irrelevant examples to train a more discriminative retriever",
+      "primary_source": "NVIDIA",
+      "markdown_path": "learning/lessons/2026/12/2026-12-02.md",
+      "record_path": "learning/records/2026/12/2026-12-02.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-01",
       "date": "2026-12-01",
