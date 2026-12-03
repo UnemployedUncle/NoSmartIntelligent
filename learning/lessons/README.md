@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-04 | Grammar-constrained decoding (GCD) — enforcing output structure during generation | Constrain the next-token choices to those permitted by the grammar | OpenAI | [학습 카드](2026/12/2026-12-04.md) | [JSON](../records/2026/12/2026-12-04.json) |
 | 2026-12-03 | Orchestrator-workers pattern — dynamic task decomposition and delegation | Dynamically decompose a request into subtasks and delegate them to workers | Anthropic Engineering | [학습 카드](2026/12/2026-12-03.md) | [JSON](../records/2026/12/2026-12-03.json) |
 | 2026-12-02 | Hard-negative mining — selecting challenging training examples for dense retrieval | Select challenging but genuinely irrelevant examples to train a more discriminative retriever | NVIDIA | [학습 카드](2026/12/2026-12-02.md) | [JSON](../records/2026/12/2026-12-02.json) |
 | 2026-12-01 | Integrated gradients (IG) — explaining individual predictions relative to a baseline | Attribute the difference in model output to individual input features | Google Inc. / ICML (PMLR) | [학습 카드](2026/12/2026-12-01.md) | [JSON](../records/2026/12/2026-12-01.json) |
