@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-05",
+  "date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.05 (토) — Idempotency",
+  "topic": "Idempotency — preventing duplicate business effects during agent retries",
+  "term": {
+    "en": "Idempotency",
+    "abbreviation": null,
+    "ko": "멱등성",
+    "definition_ko": "멱등성은 동일한 논리적 요청을 여러 번 수행해도 한 번 수행한 것과 의도된 시스템 효과가 동일한 성질이다. 상태를 변경하는 API에서는 호출자와 요청 식별자를 기준으로 중복을 식별하고, 정의된 보존 기간과 처리 범위 안에서 추가적인 업무 효과를 막도록 설계할 수 있다.",
+    "distinction_ko": "재시도는 실패하거나 응답이 없는 호출을 다시 보내는 동작이고, 멱등성은 그 재시도가 같은 업무 효과를 중복 발생시키지 않도록 하는 성질이다. 멱등성만으로 작업의 성공, 응답의 동일성 또는 무제한 기간의 중복 방지를 보장하지 않는다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Reuse the same idempotency key when retrying the same operation",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Reuse the same idempotency key when retrying the same operation",
+      "example_en": "An order-processing agent should reuse the same idempotency key when retrying the same approved order-creation request after a timeout.",
+      "translation_ko": "주문 처리 에이전트는 타임아웃 이후 동일한 승인된 주문 생성 요청을 재시도할 때 같은 멱등 키를 사용해야 합니다.",
+      "use_ko": "재시도 시 중복 생성 방지 원리를 설명할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Assign a distinct key to each new business intent",
+      "example_en": "We would assign a distinct key to each newly approved order, even if two orders have identical item and quantity values.",
+      "translation_ko": "품목과 수량이 같은 두 주문이라도 새롭게 승인된 주문마다 별도 키를 부여하겠습니다.",
+      "use_ko": "동일한 입력과 동일한 업무 요청을 구분할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Record the request identifier and the state change atomically",
+      "example_en": "We would record the request identifier and insert the order in one database transaction so that neither is committed alone.",
+      "translation_ko": "요청 식별자 기록과 주문 삽입을 하나의 DB 트랜잭션에서 처리해 어느 한쪽만 커밋되지 않도록 하겠습니다.",
+      "use_ko": "같은 DB에서 중복 방지 기록과 업무 변경의 일관성을 설계할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Reject a reused key if the request parameters differ",
+      "example_en": "The order API would reject a reused key if the requested quantity differs from the original request.",
+      "translation_ko": "재사용된 키의 요청 수량이 최초 요청과 다르면 주문 API에서 거부하도록 하겠습니다.",
+      "use_ko": "키 충돌과 변경된 요청의 오처리를 방지할 때.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Reconcile uncertain outcomes before retrying outside the retention window",
+      "example_en": "Once the key retention window expires, we would check the authoritative order records before attempting another creation.",
+      "translation_ko": "키 보존 기간이 지나면 다시 생성하기 전에 공식 주문 기록을 대조하겠습니다.",
+      "use_ko": "보존 기간을 넘긴 불확실한 요청을 처리할 때.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Apply the same success criteria across trials",
+      "example_en": "We would apply the same success criteria across trials with lost responses and concurrent retries, checking for both duplicate orders and missing orders.",
+      "translation_ko": "응답 유실 및 동시 재시도 시험에 동일한 성공 기준을 적용해 주문 중복과 누락을 모두 점검하겠습니다.",
+      "use_ko": "장애 주입 시험의 비교 기준을 정할 때; 11월 28일 제공한 표현의 7일 복습.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "Business executives / nontechnical users",
+      "example_en": "If the order system receives the same approved request twice, we want one order, not two, even when the first confirmation is lost.",
+      "translation_ko": "최초 확인 응답이 유실되어 승인된 동일 요청이 두 번 전달되더라도 주문은 두 건이 아닌 한 건만 생성되도록 설계하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "Technical teams",
+      "example_en": "We would enforce a unique constraint on the caller and operation key, commit the order and request record in the same transaction, and test concurrent duplicates.",
+      "translation_ko": "호출자와 작업 키 조합에 고유 제약을 적용하고 주문과 요청 기록을 같은 트랜잭션에서 커밋하며 동시 중복 요청을 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업에서 정비 작업지시서 생성 Agent를 운영하려 한다. 정비 요청이 승인되었고 시스템이 작업지시서를 생성했을 수도 있지만 응답이 유실되었다. 공급업체는 매 재시도에 새 요청 키를 발급하자고 제안했다.",
+    "question_en": "Our maintenance agent timed out after submitting an approved work-order request. The vendor suggests generating a new request key for every retry. How would you prevent duplicate work orders while still recovering from transient failures?",
+    "required_expression": "Reuse the same idempotency key when retrying the same operation",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 3~5문장, 약 40~70단어 또는 30~45초. E1과 E2~E6 중 하나를 변형해 사용한다. 동일 요청의 키 재사용, 실제 중복 방지의 서버 측 조건 또는 보존 기간의 한계, 타임아웃 이후 처리 상태를 검증하는 방법을 설명한다. E6은 11월 28일에 제공한 표현의 복습이다. 미확인 실행 성공을 단정하지 않는다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "AWS / The Amazon Builders’ Library",
+      "authors": [
+        "Malcolm Featonby"
+      ],
+      "title": "Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "type": "공식 엔지니어링 설계 해설",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-05",
+      "supports": "정의, 호출자별 요청 식별자, 원자적 상태 변경, 동일 키의 인자 불일치, 식별자 보존 기간 및 늦은 재요청"
+    },
+    {
+      "id": "S2",
+      "organization": "Microsoft / Azure Architecture Center",
+      "authors": [],
+      "title": "Retry pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
+      "type": "공식 아키텍처 설계 권고",
+      "published": null,
+      "updated": "2026-11-24",
+      "accessed_on": "2026-12-05",
+      "supports": "응답 유실 후 재시도 위험, 일시적 실패와 재시도 조건, 횟수 제한 및 실패 조건 시험"
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-05 두 공식 HTML 본문을 확인했다. S1은 Introduction, Reducing client complexity, Retries and semantic equivalence, Late arriving requests, Same client request ID, different intent 관련 본문; S2는 Retry strategies, Idempotency, Transaction consistency, General guidance 및 Last updated on을 확인했다. S1 최초 게시일·수정일과 S2 최초 게시일·개별 저자는 미확인이다. 두 자료는 동료심사 논문이 아닌 설계 해설 및 권고이며, 가상 사례와 검증 계획은 코치가 작성했다. 수치 성능이나 제품별 보존 기간을 일반화하지 않았다.",
+  "review_of": [
+    "nsi-2026-11-28"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-05.md"
+}
