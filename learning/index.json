@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-05",
+  "last_lesson_date": "2026-12-06",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-06",
+      "date": "2026-12-06",
+      "topic": "Orchestrator-workers pattern — Sunday review of dynamic delegation for exception analysis",
+      "core_expression": "Dynamically decompose a request into subtasks and delegate them to workers",
+      "primary_source": "Anthropic Engineering",
+      "markdown_path": "learning/lessons/2026/12/2026-12-06.md",
+      "record_path": "learning/records/2026/12/2026-12-06.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-05",
       "date": "2026-12-05",
