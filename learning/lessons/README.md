@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-08 | LLM model routing — selecting models per request under quality and cost constraints | Select a model per request based on expected task performance and inference cost | Microsoft Research | [학습 카드](2026/12/2026-12-08.md) | [JSON](../records/2026/12/2026-12-08.json) |
 | 2026-12-07 | Shadow deployment — evaluating a candidate on live inputs without serving its outputs | Evaluate a candidate on mirrored production traffic without serving its outputs | Uber Engineering | [학습 카드](2026/12/2026-12-07.md) | [JSON](../records/2026/12/2026-12-07.json) |
 | 2026-12-06 | Orchestrator-workers pattern — Sunday review of dynamic delegation for exception analysis | Dynamically decompose a request into subtasks and delegate them to workers | Anthropic Engineering | [학습 카드](2026/12/2026-12-06.md) | [JSON](../records/2026/12/2026-12-06.json) |
 | 2026-12-05 | Idempotency — preventing duplicate business effects during agent retries | Reuse the same idempotency key when retrying the same operation | AWS / The Amazon Builders’ Library | [학습 카드](2026/12/2026-12-05.md) | [JSON](../records/2026/12/2026-12-05.json) |

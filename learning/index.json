@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-07",
+  "last_lesson_date": "2026-12-08",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-08",
+      "date": "2026-12-08",
+      "topic": "LLM model routing — selecting models per request under quality and cost constraints",
+      "core_expression": "Select a model per request based on expected task performance and inference cost",
+      "primary_source": "Microsoft Research",
+      "markdown_path": "learning/lessons/2026/12/2026-12-08.md",
+      "record_path": "learning/records/2026/12/2026-12-08.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-07",
       "date": "2026-12-07",
