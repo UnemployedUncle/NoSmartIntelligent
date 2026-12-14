@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-15",
+  "date": "2026-12-15",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.15 (화) — Invariance Testing",
+  "topic": "Invariance testing (INV) — testing stability under label-preserving transformations",
+  "term": {
+    "en": "Invariance Testing",
+    "abbreviation": "INV",
+    "ko": "불변성 테스트(풀이)",
+    "definition_ko": "불변성 테스트는 과업의 정답을 바꾸지 않는 입력 변환을 적용한 뒤, 모델의 예측이 유지되는지 확인하는 행동 기반 평가 방법입니다. CheckList의 정의에 따르면 개별 정답 라벨이 없어도 원본과 변환본의 예측 관계를 검사할 수 있으며, 변환이 실제로 정답을 보존한다는 전제가 필요합니다.",
+    "distinction_ko": "일관성과 정확성은 다릅니다. 원본과 변환본 모두 잘못된 값을 반환해도 불변성 테스트를 통과할 수 있으므로 별도의 정답 기반 평가가 필요합니다. 확률적 모델은 반복 실행에 따른 자연 변동을 고려해야 합니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Keep the prediction stable under label-preserving changes",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Keep the prediction stable under label-preserving changes",
+      "example_en": "An invariance test checks whether a model keeps its prediction stable under label-preserving changes.",
+      "translation_ko": "불변성 테스트는 정답을 보존하는 변화에도 모델의 예측이 안정적으로 유지되는지 확인합니다.",
+      "use_ko": "평가 방법 정의",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Apply transformations that preserve the intended meaning",
+      "example_en": "We would apply transformations that preserve the intended meaning of a contract clause, such as harmless changes in whitespace.",
+      "translation_ko": "공백의 무해한 변경처럼 계약 조항의 본래 의미를 보존하는 변환을 적용하겠습니다.",
+      "use_ko": "테스트 입력 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Compare normalized field values across input variants",
+      "example_en": "We would compare normalized field values across input variants rather than require identical response wording.",
+      "translation_ko": "응답 문구가 완전히 같을 것을 요구하기보다 입력 변형 간 정규화된 필드 값을 비교하겠습니다.",
+      "use_ko": "구조화 추출에 적용하는 가상 판정 기준",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Flag unexpected changes in the extracted values",
+      "example_en": "The evaluation pipeline would flag unexpected changes in the extracted values for investigation.",
+      "translation_ko": "평가 파이프라인은 추출값의 예상치 못한 변화를 조사 대상으로 표시하겠습니다.",
+      "use_ko": "실패 탐지 및 검토 제안",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Distinguish consistency from correctness",
+      "example_en": "We would distinguish consistency from correctness by checking a labeled sample against the original contracts.",
+      "translation_ko": "라벨이 있는 표본을 원본 계약서와 대조해 일관성과 정확성을 구분하겠습니다.",
+      "use_ko": "별도 정답 기반 검증 제안",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Condition action selection on the observed context",
+      "example_en": "We would condition action selection on the observed context and test that irrelevant formatting changes do not alter a deterministic routing decision.",
+      "translation_ko": "관측된 상황에 따라 행동을 선택하고 무관한 서식 변경이 결정론적 라우팅 결정을 바꾸지 않는지 시험하겠습니다.",
+      "use_ko": "12월 14일 제공 표현의 1일 복습; 가상 라우팅 정책 검증",
+      "source_ids": [
+        "S1"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "Business executives / non-technical users",
+      "example_en": "If a contract contains the same terms, changing its layout should not change the extracted payment terms, and we would test that before rollout.",
+      "translation_ko": "계약 조건이 같다면 문서 배치가 바뀌어도 추출된 결제조건은 달라지지 않아야 하며, 확산 전에 이를 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "Technical teams",
+      "example_en": "We would generate validated input pairs, hold the model and configuration fixed, compare normalized target fields, and measure violation rates separately from field-level accuracy.",
+      "translation_ko": "검증된 입력 쌍을 생성하고 모델과 설정을 고정한 뒤 정규화한 대상 필드를 비교하여 필드 정확도와 별도로 불변성 위반율을 측정하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업에서 설비 경보를 긴급 또는 일반 점검으로 분류합니다. 센서 값과 경보 내용은 동일한데 날짜 표기나 공백 형식만 달라지는 경우가 있습니다.",
+    "question_en": "Our maintenance assistant sometimes changes the alert priority when only the formatting of a sensor report changes. How would you test this behavior, and would passing the test prove that the priority decisions are correct?",
+    "required_expression": "Keep the prediction stable under label-preserving changes",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형해 영어 3~5문장, 약 40~70단어 또는 30~45초로 답하세요. 정답을 보존하는 변환, 예측 비교 기준, 일관성과 정확성의 차이를 설명하세요. 실제 센서 값이나 위험 조건이 바뀌는 경우까지 같은 결정을 요구하지 마세요. E6 선택 시 12월 14일 제공 표현의 복습입니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Microsoft Research / University of Washington / University of California, Irvine / ACL",
+      "authors": [
+        "Marco Tulio Ribeiro",
+        "Tongshuang Wu",
+        "Carlos Guestrin",
+        "Sameer Singh"
+      ],
+      "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+      "url": "https://aclanthology.org/2020.acl-main.442.pdf",
+      "type": "peer-reviewed conference paper (ACL 2020)",
+      "published": "2020-07",
+      "updated": null,
+      "accessed_on": "2026-12-15",
+      "supports": "Figure 1 and §2.2–2.3: invariance tests, label-preserving changes, prediction relationships, test generation."
+    },
+    {
+      "id": "S2",
+      "organization": "Columbia University / SEKE",
+      "authors": [
+        "Christian Murphy",
+        "Gail Kaiser",
+        "Lifeng Hu",
+        "Leon Wu"
+      ],
+      "title": "Properties of Machine Learning Applications for Use in Metamorphic Testing",
+      "url": "https://www.cs.columbia.edu/wp-content/uploads/sites/7/2016/08/Murphy-SEKE2008.pdf",
+      "type": "conference paper (SEKE 2008)",
+      "published": "2008-07",
+      "updated": null,
+      "accessed_on": "2026-12-15",
+      "supports": "§1 and §2.1: input transformations, expected output relationships, domain-specific validity and inability to establish absence of defects."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "S1 ACL 원문 PDF 인쇄 페이지 4903–4904(그림 1, §2.2–2.3) 및 S2 Columbia 원문 PDF 1–2페이지(§1, §2.1)를 본문과 스크린샷으로 확인. S1 발행월은 ACL Anthology, S2는 공동저자 공식 CV로 확인. 정확한 게시일과 수정일은 미확인. Microsoft Community Hub 후보는 본문 접근에 실패하여 사용하지 않음. 정량 연구 결과는 인용하지 않았으며 계약 추출·경보 분류 예시는 가상 설계 제안임.",
+  "review_of": [
+    "nsi-2026-12-14"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-15.md"
+}
