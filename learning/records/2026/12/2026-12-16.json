@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-16",
+  "date": "2026-12-16",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.16 (수) — Tensor Parallelism",
+  "topic": "Tensor parallelism (TP) — distributing within-layer computation across GPUs",
+  "term": {
+    "en": "Tensor parallelism",
+    "abbreviation": "TP",
+    "ko": "텐서 병렬화",
+    "definition_ko": "텐서 병렬화는 신경망 층의 가중치 텐서와 관련 연산을 여러 GPU에 분할해 하나의 요청을 공동 처리하는 모델 병렬화 기법입니다. 분할 방식에 맞게 중간 결과를 교환하거나 결합하므로 가중치의 GPU별 메모리 부담을 줄일 수 있지만 통신 비용이 발생합니다.",
+    "distinction_ko": "추론에서 데이터 병렬화(DP)는 완전한 모델 복제본을 여러 장치 또는 장치 그룹에 두고 서로 다른 요청을 처리합니다. TP는 한 요청의 층 내부 연산을 나누며, GPU 수에 비례한 속도 향상이나 전체 메모리의 균등 분할을 보장하지 않습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Shard the weight tensors of a layer across multiple GPUs",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Shard the weight tensors of a layer across multiple GPUs",
+      "example_en": "Tensor parallelism shards the weight tensors of a layer across multiple GPUs so they can jointly process a request.",
+      "translation_ko": "텐서 병렬화는 층의 가중치 텐서를 여러 GPU에 나눠 하나의 요청을 공동 처리하게 합니다.",
+      "use_ko": "정의와 작동 원리.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Reduce the per-device weight memory footprint",
+      "example_en": "Sharding large weight matrices would reduce the per-device weight memory footprint of our report-generation model.",
+      "translation_ko": "큰 가중치 행렬을 분할하면 보고서 생성 모델의 장치별 가중치 메모리 사용량을 줄일 수 있습니다.",
+      "use_ko": "모델 적재 가능성 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Combine partial results through collective communication",
+      "example_en": "With an input-feature partitioned linear layer, the GPUs combine partial results through collective communication to reconstruct a replicated output.",
+      "translation_ko": "입력 특징 축으로 분할된 선형 층에서는 GPU들이 집단 통신으로 부분 결과를 합쳐 각 장치에 동일한 출력을 복원합니다.",
+      "use_ko": "분할 연산의 결합 방식 설명.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Account for inter-GPU communication overhead",
+      "example_en": "We would account for inter-GPU communication overhead before increasing the tensor parallel degree.",
+      "translation_ko": "텐서 병렬화에 사용하는 GPU 수를 늘리기 전에 GPU 간 통신 오버헤드를 고려하겠습니다.",
+      "use_ko": "인프라 설계의 한계 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Benchmark latency and throughput under representative workloads",
+      "example_en": "We would benchmark latency and throughput under representative workloads while holding the model, precision and token-length distributions fixed.",
+      "translation_ko": "모델, 수치 정밀도, 토큰 길이 분포를 고정하고 대표 워크로드에서 지연 시간과 처리량을 측정하겠습니다.",
+      "use_ko": "가상 배포 검증 제안.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Distinguish consistency from correctness",
+      "example_en": "When comparing outputs across parallel configurations, we would distinguish consistency from correctness by checking both agreement and verified reference answers.",
+      "translation_ko": "병렬화 구성 간 출력을 비교할 때 결과의 일치 여부와 검증된 정답을 모두 확인해 일관성과 정확성을 구분하겠습니다.",
+      "use_ko": "12월 15일 제공 표현의 1일 복습 및 가상 품질 검증 제안.",
+      "source_ids": [
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원/비전공 현업",
+      "example_en": "Instead of fitting the entire model on one GPU, we would split its calculations across several GPUs and test whether the added hardware improves response times enough to justify its cost.",
+      "translation_ko": "모델 전체를 GPU 한 장에 넣는 대신 여러 GPU에 연산을 나누고, 추가 장비 비용을 정당화할 만큼 응답 시간이 개선되는지 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would select a supported sharding plan, profile collective communication, and compare feasible tensor parallel degrees at matched request rates and sequence-length distributions.",
+      "translation_ko": "지원되는 분할 계획을 선택하고 집단 통신을 프로파일링한 뒤 동일한 요청률과 시퀀스 길이 분포에서 실행 가능한 텐서 병렬화 수준을 비교하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업이 설비 이상 분석용 LLM을 자체 GPU 서버에 배포하려 합니다. 모델 가중치가 GPU 한 장의 메모리에 들어가지 않고, 운영팀은 GPU 네 장이면 응답이 반드시 네 배 빨라질 것으로 기대합니다.",
+    "question_en": "Our maintenance assistant's model does not fit on a single GPU. How would tensor parallelism help, and why would adding four GPUs not necessarily make each request four times faster?",
+    "required_expression": "Shard the weight tensors of a layer across multiple GPUs",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형하여 영어 3~5문장, 40~70단어 또는 30~45초로 답하세요. 층 내부 가중치·연산 분할, 부분 결과 결합 또는 통신 비용을 설명하고 실제 워크로드에서 검증할 지표를 제안하세요. GPU 수에 비례한 속도 향상을 보장하지 마세요. E6 선택 시 12월 15일 제공 표현의 복습입니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "NVIDIA Technical Blog",
+      "authors": [
+        "Amr Elmeleegy",
+        "Shivam Raj",
+        "Brian Slechta",
+        "Vishal Mehta"
+      ],
+      "title": "Demystifying AI Inference Deployments for Trillion Parameter Large Language Models",
+      "url": "https://developer.nvidia.com/blog/demystifying-ai-inference-deployments-for-trillion-parameter-large-language-models/",
+      "type": "공식 엔지니어링 기술 해설",
+      "published": "2024-06-12",
+      "updated": null,
+      "accessed_on": "2026-12-16",
+      "supports": "Data parallelism / Tensor parallelism 본문: 모델 복제와 층 내부 분할의 차이, GPU 간 결과 결합, 통신 병목과 배포 절충."
+    },
+    {
+      "id": "S2",
+      "organization": "Hugging Face / Transformers",
+      "authors": [],
+      "title": "Tensor parallelism for inference",
+      "url": "https://huggingface.co/docs/transformers/perf_infer_gpu_multi",
+      "type": "공식 구현·설계 기술 문서",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-16",
+      "supports": "정의 및 Partitioning strategies: 열·행 분할, 부분 결과, all-reduce 및 all-gather 등 출력 배치에 따른 통신."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-16 NVIDIA 공식 HTML 저자 본문의 Data parallelism 및 Tensor parallelism 절(66–81행), Hugging Face 공식 HTML의 정의 및 Partitioning strategies(118–120, 189–216행)를 열어 확인. NVIDIA AI 자동 요약을 근거로 삼지 않음. 두 자료의 수정일, S2의 저자와 게시일은 미확인. 엔지니어링 설계 원리만 인용하고 벤치마크 수치나 특정 제품 지원 범위를 일반화하지 않음. 가상 사례와 평가 제안은 설명용 재작성. E6는 12월 15일 제공 표현 복습이며 S2는 구성에 따른 정확성 위험의 근거이지 복습 문장 자체의 출처가 아님.",
+  "review_of": [
+    "nsi-2026-12-15"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-16.md"
+}
