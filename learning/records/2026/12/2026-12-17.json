@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-17",
+  "date": "2026-12-17",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.17 (목) — Graph Neural Network Message Passing",
+  "topic": "Graph neural network message passing — learning from connected entities",
+  "term": {
+    "en": "Graph neural network message passing",
+    "abbreviation": "GNN (graph neural network)",
+    "ko": "그래프 신경망의 메시지 전달(풀이)",
+    "definition_ko": "그래프 신경망의 메시지 전달은 연결된 이웃 노드의 현재 표현과 필요시 간선 특징으로 메시지를 계산하고, 이를 집계해 대상 노드의 표현을 갱신하는 학습 가능한 연산 방식입니다. 고정된 그래프에서 간선 하나씩을 따라 전달하는 일반적인 구조는 L개 층을 쌓으면 최대 L홉 이내의 입력 정보를 반영할 수 있습니다.",
+    "distinction_ko": "단순 그래프 탐색은 연결된 노드나 경로를 찾지만, 메시지 전달은 학습된 변환과 집계로 수치 표현을 계산합니다. 연결 구조와 학습된 통계적 관계는 인과관계나 예측 정확성을 보장하지 않습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Update node representations by aggregating messages from neighboring nodes",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Update node representations by aggregating messages from neighboring nodes",
+      "example_en": "A message-passing GNN updates node representations by aggregating messages from neighboring nodes.",
+      "translation_ko": "메시지 전달 GNN은 이웃 노드의 메시지를 집계하여 노드 표현을 갱신합니다.",
+      "use_ko": "정의와 작동 원리.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Encode business relationships as graph edges",
+      "example_en": "We would encode business relationships as graph edges connecting suppliers, components and finished products.",
+      "translation_ko": "공급사, 부품, 완제품 사이의 업무 관계를 그래프 간선으로 표현하겠습니다.",
+      "use_ko": "가상 데이터 모델 설계.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Incorporate edge features into the message function",
+      "example_en": "We would incorporate edge features such as lead times into the message function when estimating disruption risk.",
+      "translation_ko": "공급 차질 위험을 추정할 때 리드타임 등의 간선 특징을 메시지 함수에 반영하겠습니다.",
+      "use_ko": "관계별 특징 반영을 위한 가상 설계.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Aggregate messages independently of neighbor ordering",
+      "example_en": "A mean aggregator combines incoming messages independently of neighbor ordering.",
+      "translation_ko": "평균 집계 함수는 이웃의 순서와 무관하게 들어오는 메시지를 결합합니다.",
+      "use_ko": "집계 연산의 성질 설명.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Capture information from multi-hop neighborhoods",
+      "example_en": "Stacking two local message-passing layers allows a product node to capture information from upstream nodes up to two hops away.",
+      "translation_ko": "국소 메시지 전달 층을 두 개 쌓으면 제품 노드는 최대 두 홉 떨어진 상류 노드의 정보를 반영할 수 있습니다.",
+      "use_ko": "고정된 방향성 그래프에서 전달 범위 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Benchmark latency and throughput under representative workloads",
+      "example_en": "We would benchmark latency and throughput under representative workloads before deploying the supplier-risk model on large graphs.",
+      "translation_ko": "대규모 그래프에 공급사 위험 모델을 배포하기 전에 대표 워크로드에서 지연 시간과 처리량을 측정하겠습니다.",
+      "use_ko": "12월 16일 제공 표현의 1일 복습 및 가상 운영 검증 제안.",
+      "source_ids": [
+        "S1"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "Business executives",
+      "example_en": "Instead of assessing each supplier in isolation, we would use its connections to other supply-chain entities to estimate disruption risk and validate the predictions against historical outcomes.",
+      "translation_ko": "공급사를 개별적으로만 평가하는 대신 다른 공급망 주체와의 연결 관계를 활용해 차질 위험을 추정하고 실제 과거 결과와 대조하여 검증하겠습니다.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "audience": "Technical teams",
+      "example_en": "We would define directed edges, compute messages from node and edge features, and compare a two-layer GNN with a feature-only baseline on a time-based holdout set.",
+      "translation_ko": "방향성 간선을 정의하고 노드·간선 특징에서 메시지를 계산한 뒤 시간 기준으로 분리한 평가 세트에서 2층 GNN과 개별 특징만 사용하는 기준 모델을 비교하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 금융기업이 거래 이상 징후를 탐지하려 합니다. 계좌별 거래 금액만으로는 파악하기 어려운 연결 패턴이 있을 수 있어 계좌와 거래 관계를 그래프로 구성하려 합니다.",
+    "question_en": "Our fraud detection model currently evaluates accounts individually. How would message passing help it use transaction relationships, and how would you determine whether the graph actually improves detection?",
+    "required_expression": "Update node representations by aggregating messages from neighboring nodes",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형하여 영어 3~5문장, 40~70단어 또는 30~45초로 답하세요. 노드·간선, 이웃 정보 집계와 예측 또는 검증 방법을 설명하세요. 연결 관계만으로 부정 거래를 확정하지 마세요. E6 선택 시 12월 16일 제공 표현의 복습이며 지연 시간·처리량은 탐지 정확도와 별도로 평가하세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google Research / CoreML",
+      "authors": [
+        "Dustin Zelle",
+        "Arno Eigenwillig"
+      ],
+      "title": "Graph neural networks in TensorFlow",
+      "url": "https://research.google/blog/graph-neural-networks-in-tensorflow/",
+      "type": "official research engineering blog",
+      "published": "2024-02-06",
+      "updated": null,
+      "accessed_on": "2026-12-17",
+      "supports": "GNNs: Making predictions for an object in context — graph connectivity, message passing rounds, node states, training and subgraph sampling."
+    },
+    {
+      "id": "S2",
+      "organization": "PyTorch Geometric (PyG)",
+      "authors": [],
+      "title": "Creating Message Passing Networks",
+      "url": "https://pytorch-geometric.readthedocs.io/en/latest/tutorial/create_gnn.html",
+      "type": "official technical tutorial",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-17",
+      "supports": "Opening mathematical definition and MessagePassing base class — message functions using node/edge features, permutation-invariant aggregation, and state updates."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-17 Google Research 공식 HTML의 GNNs: Making predictions for an object in context 및 PyG 공식 HTML의 수식, 집계 정의, MessagePassing base class 본문을 열어 확인했습니다. PyG 저자·게시일 및 양쪽 수정일은 미확인입니다. 동료심사 논문의 실험 결과나 제품 성능 수치는 인용하지 않았으며 업무 사례와 평가 방법은 가상 설계 제안입니다. 최근 저장 수업 7개 및 전체 색인을 확인했고 기존 주제와 중복되지 않는 메시지 전달을 선정했습니다.",
+  "review_of": [
+    "nsi-2026-12-16"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-17.md"
+}

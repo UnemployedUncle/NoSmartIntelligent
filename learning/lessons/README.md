@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Graph neural network message passing — learning from connected entities | Update node representations by aggregating messages from neighboring nodes | Google Research / CoreML | [학습 카드](2026/12/2026-12-17.md) | [JSON](../records/2026/12/2026-12-17.json) |
 | 2026-12-16 | Tensor parallelism (TP) — distributing within-layer computation across GPUs | Shard the weight tensors of a layer across multiple GPUs | NVIDIA Technical Blog | [학습 카드](2026/12/2026-12-16.md) | [JSON](../records/2026/12/2026-12-16.json) |
 | 2026-12-15 | Invariance testing (INV) — testing stability under label-preserving transformations | Keep the prediction stable under label-preserving changes | Microsoft Research / University of Washington / University of California, Irvine / ACL | [학습 카드](2026/12/2026-12-15.md) | [JSON](../records/2026/12/2026-12-15.json) |
 | 2026-12-14 | Contextual bandit — context-dependent action selection with partial feedback | Condition action selection on the observed context | AWS Artificial Intelligence Blog / Amazon Payments | [학습 카드](2026/12/2026-12-14.md) | [JSON](../records/2026/12/2026-12-14.json) |
