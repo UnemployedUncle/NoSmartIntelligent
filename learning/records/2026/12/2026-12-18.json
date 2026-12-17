@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-18",
+  "date": "2026-12-18",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.18 (금) — Point-in-time Joins",
+  "topic": "Point-in-time joins — reconstructing features available at prediction time",
+  "term": {
+    "en": "Point-in-time join",
+    "abbreviation": "PIT join",
+    "ko": "시점 정합 조인(풀이)",
+    "definition_ko": "시점 정합 조인은 각 과거 예측 시점에 해당 개체의 특징 이력을 연결할 때 그 시점을 넘지 않는 적격 값 중 가장 최근 값을 선택하는 데이터 엔지니어링 기법입니다. 실제 당시 사용 가능했던 입력을 재현하려면 이벤트 시각뿐 아니라 데이터 도착·처리 시각과 사후 정정 이력도 고려해야 합니다.",
+    "distinction_ko": "Event time은 사건이 발생한 시각이고 availability time은 해당 값이 실제 예측 시스템에서 사용 가능해진 시각입니다. 사건이 먼저 발생했어도 늦게 도착한 값은 사용할 수 없었습니다. PIT 조인은 미래 정보 누출의 한 경로를 막는 기법이지 모든 누출이나 모델 정확성을 보장하지 않습니다.",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "core_expression": "Reconstruct the features available at each prediction time",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Reconstruct the features available at each prediction time",
+      "example_en": "A point-in-time join reconstructs the features available at each prediction time when event times and actual availability are properly accounted for.",
+      "translation_ko": "시점 정합 조인은 이벤트 시각과 실제 가용 시각을 적절히 고려할 때 각 예측 시점에 사용 가능했던 특징을 재구성합니다.",
+      "use_ko": "정의 및 성립 조건.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Select the latest eligible feature value",
+      "example_en": "We would select the latest eligible feature value for each machine instead of joining its current sensor reading.",
+      "translation_ko": "현재 센서 측정값을 연결하는 대신 설비별로 조건을 충족하는 가장 최근 특징 값을 선택하겠습니다.",
+      "use_ko": "행별 과거 특징 조회.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Exclude information that became available after the cutoff",
+      "example_en": "We would exclude information that became available after the cutoff, even if the underlying event occurred earlier.",
+      "translation_ko": "기저 사건이 이전에 발생했더라도 기준 시점 이후에 사용 가능해진 정보는 제외하겠습니다.",
+      "use_ko": "미래 정보 누출 방지.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Account for ingestion delays and late corrections",
+      "example_en": "We would account for ingestion delays and late corrections when reconstructing historical sensor features.",
+      "translation_ko": "과거 센서 특징을 재구성할 때 데이터 수집 지연과 뒤늦은 정정을 고려하겠습니다.",
+      "use_ko": "가용 시각 및 버전 관리.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Re-evaluate the model on a chronological holdout set",
+      "example_en": "After rebuilding the feature history, we would re-evaluate the model on a chronological holdout set to estimate performance without that source of leakage.",
+      "translation_ko": "특징 이력을 재구성한 후 시간순으로 분리한 평가 세트에서 해당 누출 요인을 제거한 성능을 추정하겠습니다.",
+      "use_ko": "가상의 평가 설계 제안.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Encode business relationships as graph edges",
+      "example_en": "We would encode business relationships as graph edges and retain only edge versions available at each historical prediction time.",
+      "translation_ko": "업무 관계를 그래프 간선으로 표현하고 각 과거 예측 시점에 사용 가능했던 간선 버전만 유지하겠습니다.",
+      "use_ko": "12월 17일 제공 표현의 1일 복습 및 가상 그래프 데이터 설계 제안.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원/비전공 현업",
+      "example_en": "We would train the model using only information that was available when each historical decision had to be made, then check whether its performance holds up on later cases.",
+      "translation_ko": "과거 각각의 의사결정이 필요했던 시점에 알 수 있었던 정보만으로 모델을 학습하고 이후 사례에서도 성능이 유지되는지 검증하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would join feature history by entity and row-specific cutoff, filter out versions that arrived too late, and keep missing values explicit when no eligible record exists.",
+      "translation_ko": "개체와 행별 기준 시점으로 특징 이력을 조인하고 늦게 도착한 버전을 제외하며 적격 레코드가 없으면 결측값을 명시적으로 유지하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 유통기업이 주문 확정 시점에 공급 지연 위험을 예측하려 합니다. 개발팀은 나중에 정정된 공급사 실적과 새로 등록된 공급 관계까지 과거 주문에 연결했으며 오프라인 성능이 높게 나왔습니다.",
+    "question_en": "Our supplier-delay model performs well offline, but its training data includes supplier records and relationships updated after each order was confirmed. How would you rebuild the training dataset and test whether the reported performance is credible?",
+    "required_expression": "Reconstruct the features available at each prediction time",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형하여 영어 3~5문장, 40~70단어 또는 30~45초로 답하세요. 주문 확정 시점을 기준으로 실제 가용했던 특징만 연결하는 방식, 사후 정정 또는 늦게 등록된 관계의 처리, 시간순 재평가 중 필요한 내용을 설명하세요. E6 선택 시 12월 17일 제공 표현의 복습입니다. 미래 실적이 입력이 아닌 정답으로 사용될 수 있다는 점과 높은 오프라인 점수가 실서비스 성능을 보장하지 않는다는 점을 혼동하지 마세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "AWS Artificial Intelligence Blog / GoDaddy",
+      "authors": [
+        "Paul Hargis",
+        "Jason MacKay",
+        "Raphey Holmes",
+        "Mark Roy"
+      ],
+      "title": "Build accurate ML training datasets using point-in-time queries with Amazon SageMaker Feature Store and Apache Spark",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-accurate-ml-training-datasets-using-point-in-time-queries-with-amazon-sagemaker-feature-store-and-apache-spark/",
+      "type": "official engineering blog",
+      "published": "2021-06-22",
+      "updated": null,
+      "accessed_on": "2026-12-18",
+      "supports": "행별 시점 기준 조인, 미래 특징 배제, 이벤트·기록 시각의 차이."
+    },
+    {
+      "id": "S2",
+      "organization": "Microsoft Learn / Azure Machine Learning",
+      "authors": [],
+      "title": "Offline feature retrieval using a point-in-time join",
+      "url": "https://learn.microsoft.com/en-us/azure/machine-learning/offline-retrieval-point-in-time-join-concepts?view=azureml-api-2",
+      "type": "official technical design documentation",
+      "published": null,
+      "updated": "2026-01-30",
+      "accessed_on": "2026-12-18",
+      "supports": "원천 데이터 도착 지연 및 과거 조회 기간을 고려하는 조인 설계."
+    },
+    {
+      "id": "S3",
+      "organization": "Feast",
+      "authors": [],
+      "title": "Point-in-time joins",
+      "url": "https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/point-in-time-joins.md",
+      "type": "official open-source technical documentation",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-18",
+      "supports": "이벤트 시각만 제약할 때 사후 정정이 포함될 수 있는 한계와 생성 시각 제약의 예."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-18 AWS 저자 본문의 Avoid data leakage by using point-in-time correct queries 및 Feature Store timestamps, Microsoft Learn의 Understanding the point-in-time join 및 source_delay / temporal_join_lookback 본문(접근 안내 문구가 표시되지만 관련 텍스트는 열람 가능), Feast 원문 문서의 Retrieving features as of the event time 절을 확인했습니다. AWS 수정일, Microsoft 최초 게시일·저자, Feast 게시·수정일·저자는 미확인입니다. 공식 기술 자료이며 동료심사 실험 결과나 제품 성능 수치를 인용하지 않았습니다. 사례와 검증 방법은 가상 설계 제안입니다.",
+  "review_of": [
+    "nsi-2026-12-17"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-18.md"
+}
