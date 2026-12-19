@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-20",
+  "date": "2026-12-20",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.20 (일) — GNN Message Passing 복습",
+  "topic": "Graph neural network message passing — Sunday review with manufacturing and IT dependencies",
+  "term": {
+    "en": "Graph neural network message passing",
+    "abbreviation": "GNN (graph neural network)",
+    "ko": "그래프 신경망의 메시지 전달(풀이)",
+    "definition_ko": "메시지 전달은 그래프 신경망에서 연결된 노드의 현재 특징 또는 은닉 표현과 필요시 간선 특징을 이용해 메시지를 계산하고, 이를 집계하여 대상 노드의 표현을 갱신하는 연산 방식입니다. 고정된 그래프에서 층마다 간선 하나를 따라 전달하는 구조라면 L개 층으로 최대 L홉까지 정보를 반영할 수 있습니다.",
+    "distinction_ko": "Message passing은 관측된 연결 관계를 활용하는 수치 표현 학습 방식이지 인과관계를 입증하는 방법이 아닙니다. 높은 위험 점수를 받았다는 사실만으로 특정 설비가 불량의 원인이라고 확정할 수 없습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Update node representations by aggregating messages from neighboring nodes",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Update node representations by aggregating messages from neighboring nodes",
+      "example_en": "A message-passing GNN updates node representations by aggregating messages from neighboring nodes.",
+      "translation_ko": "메시지 전달 GNN은 이웃 노드의 메시지를 집계하여 노드 표현을 갱신합니다.",
+      "use_ko": "정의 설명 및 12월 17일 제공 표현의 3일 복습",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Represent process dependencies as directed edges",
+      "example_en": "We would represent process dependencies as directed edges so that upstream equipment can send information to downstream equipment.",
+      "translation_ko": "상류 설비의 정보가 하류 설비에 전달되도록 공정 의존 관계를 방향성 간선으로 표현하겠습니다.",
+      "use_ko": "가상 그래프 구조 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Compute messages from current node states",
+      "example_en": "The model computes messages from current node states and, where available, features of the connecting edges.",
+      "translation_ko": "모델은 현재 노드 상태와 이용 가능한 경우 연결 간선의 특징으로 메시지를 계산합니다.",
+      "use_ko": "메시지의 입력 설명",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Combine incoming messages into a single vector",
+      "example_en": "A mean aggregator combines incoming messages into a single vector for each receiving node.",
+      "translation_ko": "평균 집계 함수는 메시지를 받는 노드별로 유입 메시지를 하나의 벡터로 결합합니다.",
+      "use_ko": "집계 방식 설명(이웃이 있는 경우)",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Feed the updated representation into a prediction head",
+      "example_en": "We would feed the updated inspection-node representation into a prediction head to estimate defect risk.",
+      "translation_ko": "갱신된 검사 노드 표현을 예측 출력층에 입력해 불량 위험을 추정하겠습니다.",
+      "use_ko": "가상 예측 모델 설계",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Test the incremental predictive value of graph connectivity",
+      "example_en": "We would test the incremental predictive value of graph connectivity by comparing the GNN with a model that uses only individual equipment features on the same holdout set.",
+      "translation_ko": "동일 평가 세트에서 GNN과 개별 설비 특징만 사용하는 모델을 비교해 그래프 연결 구조의 추가 예측 가치를 검증하겠습니다.",
+      "use_ko": "가상 검증 설계; 인과 검증은 아님",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원/비전공 현업",
+      "example_en": "Instead of judging each machine in isolation, we would use information from connected process stages and check whether this improves defect prediction.",
+      "translation_ko": "설비를 개별적으로만 판단하는 대신 연결된 공정 단계의 정보를 활용하고 불량 예측이 개선되는지 검증하겠습니다.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would define the edge direction, compute messages at each layer, aggregate them at the destination nodes, and compare the resulting predictor with a non-graph baseline.",
+      "translation_ko": "간선 방향을 정의하고 층마다 메시지를 계산하여 도착 노드에서 집계한 뒤 완성된 예측 모델을 그래프를 사용하지 않는 기준 모델과 비교하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 IT 운영팀이 애플리케이션, 데이터베이스, 인증 서비스 간 의존 관계와 각 서비스의 오류율·응답 시간을 활용하여 서비스 장애 위험을 예측하려 합니다.",
+    "question_en": "Our monitoring model scores each service independently, but failures often occur across connected services. How would message passing help us use service dependencies, and would a high risk score identify the root cause of an incident?",
+    "required_expression": "Update node representations by aggregating messages from neighboring nodes",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형해 영어 3~5문장, 40~70단어 또는 30~45초로 답하세요. 서비스 노드와 의존 관계를 어떻게 활용하는지, 이웃 정보가 예측에 반영되는 방식과 높은 위험 점수가 인과적 근본 원인을 입증하지 않는다는 한계를 설명하세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google Research / CoreML",
+      "authors": [
+        "Dustin Zelle",
+        "Arno Eigenwillig"
+      ],
+      "title": "Graph neural networks in TensorFlow",
+      "url": "https://research.google/blog/graph-neural-networks-in-tensorflow/",
+      "type": "공식 연구·엔지니어링 기술 해설",
+      "published": "2024-02-06",
+      "updated": null,
+      "accessed_on": "2026-12-20",
+      "supports": "GNNs: Making predictions for an object in context — 노드 상태 갱신, 전달 범위, 지도학습 출력층과 손실"
+    },
+    {
+      "id": "S2",
+      "organization": "PyTorch Geometric (PyG)",
+      "authors": [],
+      "title": "Creating Message Passing Networks",
+      "url": "https://pytorch-geometric.readthedocs.io/en/stable/tutorial/create_gnn.html",
+      "type": "공식 기술 튜토리얼",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-20",
+      "supports": "일반 메시지 전달 수식, 메시지 및 갱신 함수, 집계 방식, 전달 방향"
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026.12.20 S1의 GNNs: Making predictions for an object in context 본문(메시지 전달과 학습), S2의 일반 수식과 MessagePassing base class 본문을 직접 열어 확인했습니다. S1 수정일과 S2 저자·게시일·수정일은 미확인입니다. 정량적 연구 결과나 제품 성능은 인용하지 않았습니다. 모든 업무 사례와 평가 방법은 가상 설계 제안입니다. 12월 17일 제공 표현 E1을 복습하며, 사용자 숙달은 확인되지 않았습니다.",
+  "review_of": [
+    "nsi-2026-12-17"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-20.md"
+}

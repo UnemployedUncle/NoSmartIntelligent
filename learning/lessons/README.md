@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Graph neural network message passing — Sunday review with manufacturing and IT dependencies | Update node representations by aggregating messages from neighboring nodes | Google Research / CoreML | [학습 카드](2026/12/2026-12-20.md) | [JSON](../records/2026/12/2026-12-20.json) |
 | 2026-12-19 | Agent sandboxing — enforcing execution boundaries outside the model | Enforce execution boundaries outside the model | OpenAI Engineering | [학습 카드](2026/12/2026-12-19.md) | [JSON](../records/2026/12/2026-12-19.json) |
 | 2026-12-18 | Point-in-time joins — reconstructing features available at prediction time | Reconstruct the features available at each prediction time | AWS Artificial Intelligence Blog / GoDaddy | [학습 카드](2026/12/2026-12-18.md) | [JSON](../records/2026/12/2026-12-18.json) |
 | 2026-12-17 | Graph neural network message passing — learning from connected entities | Update node representations by aggregating messages from neighboring nodes | Google Research / CoreML | [학습 카드](2026/12/2026-12-17.md) | [JSON](../records/2026/12/2026-12-17.json) |

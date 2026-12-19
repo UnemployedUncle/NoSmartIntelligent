@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-19",
+  "last_lesson_date": "2026-12-20",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-20",
+      "date": "2026-12-20",
+      "topic": "Graph neural network message passing — Sunday review with manufacturing and IT dependencies",
+      "core_expression": "Update node representations by aggregating messages from neighboring nodes",
+      "primary_source": "Google Research / CoreML",
+      "markdown_path": "learning/lessons/2026/12/2026-12-20.md",
+      "record_path": "learning/records/2026/12/2026-12-20.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-19",
       "date": "2026-12-19",
