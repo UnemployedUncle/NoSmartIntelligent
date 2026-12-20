@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-20",
+  "last_lesson_date": "2026-12-21",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-21",
+      "date": "2026-12-21",
+      "topic": "Ablation study — isolating the contribution of agent components",
+      "core_expression": "Isolate the contribution of a component by removing or replacing it",
+      "primary_source": "OpenAI / Spinning Up",
+      "markdown_path": "learning/lessons/2026/12/2026-12-21.md",
+      "record_path": "learning/records/2026/12/2026-12-21.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-20",
       "date": "2026-12-20",
