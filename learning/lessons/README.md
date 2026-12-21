@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | Durable execution — recovering agent workflows from persisted progress | Persist workflow progress and resume from a durable checkpoint | AWS Compute Blog | [학습 카드](2026/12/2026-12-22.md) | [JSON](../records/2026/12/2026-12-22.json) |
 | 2026-12-21 | Ablation study — isolating the contribution of agent components | Isolate the contribution of a component by removing or replacing it | OpenAI / Spinning Up | [학습 카드](2026/12/2026-12-21.md) | [JSON](../records/2026/12/2026-12-21.json) |
 | 2026-12-20 | Graph neural network message passing — Sunday review with manufacturing and IT dependencies | Update node representations by aggregating messages from neighboring nodes | Google Research / CoreML | [학습 카드](2026/12/2026-12-20.md) | [JSON](../records/2026/12/2026-12-20.json) |
 | 2026-12-19 | Agent sandboxing — enforcing execution boundaries outside the model | Enforce execution boundaries outside the model | OpenAI Engineering | [학습 카드](2026/12/2026-12-19.md) | [JSON](../records/2026/12/2026-12-19.json) |

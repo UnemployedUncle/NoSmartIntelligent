@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-22",
+  "date": "2026-12-22",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.22 (화) — Durable Execution",
+  "topic": "Durable execution — recovering agent workflows from persisted progress",
+  "term": {
+    "en": "Durable execution",
+    "abbreviation": null,
+    "ko": "중단 후 복구 가능한 실행(풀이)",
+    "definition_ko": "Durable execution은 장시간 실행되는 워크플로의 진행 상태와 완료된 작업 결과를 영속 저장하여 프로세스 장애나 대기 이후에도 업무를 이어갈 수 있게 하는 실행 설계 방식입니다. 체크포인트 복원 또는 기록된 실행 이력의 재생으로 저장된 결과를 재사용하며, 복구 범위는 실제로 영속화된 상태와 런타임의 보장에 의존합니다.",
+    "distinction_ko": "Durability는 업무 진행 상태의 복구에 관한 것이고, exactly-once effect는 외부 시스템의 업무 효과가 한 번만 반영되는지에 관한 것입니다. 외부 쓰기가 성공한 뒤 체크포인트를 저장하기 전에 장애가 발생하면 재실행될 수 있으므로 별도의 멱등성 또는 원장 대조가 필요합니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Persist workflow progress and resume from a durable checkpoint",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Persist workflow progress and resume from a durable checkpoint",
+      "example_en": "Durable execution allows a workflow to persist its progress and resume from a durable checkpoint after an interruption.",
+      "translation_ko": "중단 후에도 영속 체크포인트를 기준으로 업무를 이어갈 수 있도록 진행 상태를 저장하는 실행 방식입니다.",
+      "use_ko": "정의와 작동 원리",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Reuse recorded results instead of rerunning completed steps",
+      "example_en": "Our contract assistant would reuse recorded extraction results instead of rerunning completed steps after a worker restart.",
+      "translation_ko": "계약 지원 에이전트는 워커 재시작 후 완료된 단계를 다시 실행하는 대신 저장된 추출 결과를 재사용하도록 설계하겠습니다.",
+      "use_ko": "가상 복구 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Suspend execution while awaiting external input",
+      "example_en": "The workflow would suspend execution while awaiting legal approval and resume when the decision arrives.",
+      "translation_ko": "법무 승인 대기 중 실행을 일시 중단하고 승인 결정이 도착하면 재개하도록 설계하겠습니다.",
+      "use_ko": "가상 비동기 승인 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Keep orchestration logic deterministic during replay",
+      "example_en": "In a replay-based runtime, we would keep orchestration logic deterministic and place model calls in recorded activities.",
+      "translation_ko": "재생 기반 런타임에서 오케스트레이션 로직은 결정적으로 유지하고 모델 호출은 결과가 기록되는 활동 안에 배치하겠습니다.",
+      "use_ko": "재생 가능한 제어 흐름 설계",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Guard against duplicate side effects on retry",
+      "example_en": "We would guard against duplicate side effects on retry by using an idempotency key for each contract registration.",
+      "translation_ko": "계약 등록별 멱등성 키를 사용해 재시도 시 중복 업무 효과를 방지하겠습니다.",
+      "use_ko": "멱등성을 지원하는 등록 API를 가정한 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant when comparing full restarts with checkpoint-based recovery under the same injected failures.",
+      "translation_ko": "동일하게 주입한 장애 조건에서 전체 재시작과 체크포인트 기반 복구를 비교할 때 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "가상 장애 복구 실험 및 12월 21일 제공 표현의 1일 복습",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "business executives / 45-second briefing",
+      "example_en": "I recommend testing checkpoint-based recovery before expanding the monthly reporting assistant. Today, a failed worker could force the team to repeat completed analysis if its results were not saved. Durable execution preserves progress at defined boundaries, so a replacement worker can reuse recorded results and continue. We would verify this by interrupting representative reporting jobs and comparing recovery time, repeated model calls, and final report quality against full restarts. If recovery saves meaningful effort without introducing inconsistent outputs or unacceptable storage costs, we should adopt it for long-running jobs.",
+      "translation_ko": "월간 보고서 지원 에이전트를 확대하기 전에 체크포인트 기반 복구를 시험할 것을 권합니다. 결과를 저장하지 않으면 워커 장애로 완료된 분석을 반복할 수 있습니다. 정해진 경계에서 진행 상태를 저장하면 다른 워커가 기록된 결과를 재사용하고 이어서 처리할 수 있습니다. 대표 보고서 업무에 장애를 주입하여 전체 재시작 대비 복구 시간, 반복 모델 호출, 최종 보고서 품질을 비교합니다. 결과 불일치나 수용하기 어려운 저장 비용 없이 의미 있는 작업 절감이 확인되면 장시간 업무에 적용하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "technical teams",
+      "example_en": "We would persist the workflow ID, completed step results and pending approval state, then test recovery both before and after an external write is committed.",
+      "translation_ko": "워크플로 ID, 완료 단계 결과 및 승인 대기 상태를 영속화하고 외부 쓰기 커밋 전후의 복구를 각각 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업이 설비 이상 분석과 정비 작업 지시 등록을 수행하는 Agent를 확대하려 합니다. 현재 워커 장애 시 처음부터 실행하며, 정비 시스템의 등록 요청이 타임아웃되면 실제 등록 여부를 알 수 없는 경우가 있습니다. 장애 빈도, 재처리 비용, 정비 API의 멱등성 지원 여부는 미확인입니다. 운영 책임자는 전체 재시작 유지와 durable execution 도입 중 선택하려 합니다.",
+    "question_en": "Should we introduce durable execution for our maintenance assistant, or keep restarting the workflow after failures? How would you structure the decision and verify that recovery does not create duplicate work orders?",
+    "required_expression": "Persist workflow progress and resume from a durable checkpoint",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄: ① 권고를 바꿀 확인 질문 1개 ② 잠정 가설 1개 ③ 첫 번째 이슈트리 가지와 확인 근거 또는 반증 기준 ④ 나머지 가지와 확인 근거 또는 반증 기준(총 2~3개, 중복·누락 점검) ⑤ 잠정 권고와 첫 검증. E1과 E2~E6 중 하나를 변형해 사용하세요. E6은 12월 21일 제공 표현의 1일 복습입니다. 저장된 진행 상태의 복구와 외부 작업 지시의 중복 방지를 구별하고, 제공되지 않은 장애 빈도·비용·API 기능·통과 기준을 단정하지 마세요. 5줄을 바탕으로 원고를 읽지 않고 최대 1분간 결론→근거→실무 판단 순으로 브리핑하세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "AWS Compute Blog",
+      "authors": [
+        "Debasis Rath",
+        "Joe Losinski"
+      ],
+      "title": "Best practices for Lambda durable functions using a fraud detection example",
+      "url": "https://aws.amazon.com/blogs/compute/best-practices-for-lambda-durable-functions-using-a-fraud-detection-example/",
+      "type": "official engineering blog / best practices",
+      "published": "2026-03-23",
+      "updated": null,
+      "accessed_on": "2026-12-22",
+      "supports": "체크포인트와 재생, 승인 대기, 재시도 및 외부 부작용의 멱등성"
+    },
+    {
+      "id": "S2",
+      "organization": "Microsoft Learn / Microsoft Agent Framework",
+      "authors": [],
+      "title": "Durable Extension",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension",
+      "type": "official technical design documentation",
+      "published": null,
+      "updated": "2026-11-06",
+      "accessed_on": "2026-12-22",
+      "supports": "상태 영속화, 워크플로 재개, 결정적 재생, 외부 쓰기의 exactly-once 한계"
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-22 AWS 저자 본문의 Fraud detection with human-in-the-loop 및 Design steps to be idempotent, Microsoft Learn의 Durable Agent Framework workflows 및 Deterministic multi-agent orchestrations(외부 쓰기 한계 포함)를 직접 확인했습니다. Microsoft 페이지에 접근 안내가 있었으나 관련 본문과 수정일은 열람 가능했습니다. AWS 수정일 및 Microsoft 최초 게시일·개인 저자는 미확인입니다. 두 자료는 공식 설계·구현 설명이며 동료심사 실험 결과나 제품 성능 수치는 인용하지 않았습니다. 사례 및 테스트는 가상 제안입니다. 최근 7개 기록과 전체 주제 색인을 읽어 중복을 피했고 12월 21일 제공 표현을 복습 대상으로 선정했습니다. 숙달 여부는 평가하지 않았습니다.",
+  "review_of": [
+    "nsi-2026-12-21"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-22.md"
+}
