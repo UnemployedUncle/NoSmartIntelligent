@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-23",
+  "last_lesson_date": "2026-12-24",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-24",
+      "date": "2026-12-24",
+      "topic": "Self-consistency decoding (SC) — selecting answers across sampled reasoning paths",
+      "core_expression": "Sample multiple reasoning paths and select the most frequent answer",
+      "primary_source": "Google Research / Brain Team",
+      "markdown_path": "learning/lessons/2026/12/2026-12-24.md",
+      "record_path": "learning/records/2026/12/2026-12-24.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-23",
       "date": "2026-12-23",

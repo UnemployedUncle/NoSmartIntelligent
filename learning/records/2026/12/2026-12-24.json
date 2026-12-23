@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-24",
+  "date": "2026-12-24",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.24 (목) — Self-consistency Decoding",
+  "topic": "Self-consistency decoding (SC) — selecting answers across sampled reasoning paths",
+  "term": {
+    "en": "Self-consistency decoding",
+    "abbreviation": "SC",
+    "ko": "자기 일관성 기반 디코딩(풀이)",
+    "definition_ko": "자기 일관성 기반 디코딩은 동일한 질문에 대해 한 언어 모델에서 여러 추론 경로를 샘플링하고, 각 출력의 최종 답을 비교하여 가장 자주 등장한 답을 선택하는 추론 시점의 기법입니다. 기본적인 빈도 투표 방식은 최종 답을 일관된 형식으로 추출·비교할 수 있어야 하며, 모델 재학습을 요구하지 않습니다.",
+    "distinction_ko": "답변 간 합의는 외부 근거에 의한 정답 검증이 아닙니다. 모델이 동일한 잘못된 전제를 반복하면 오답이 가장 많은 표를 얻을 수 있고, 추가 샘플이 비용과 지연을 늘릴 수 있습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Sample multiple reasoning paths and select the most frequent answer",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Sample multiple reasoning paths and select the most frequent answer",
+      "example_en": "Self-consistency decoding samples multiple reasoning paths from the same model and selects the most frequent final answer.",
+      "translation_ko": "자기 일관성 기반 디코딩은 동일 모델에서 여러 추론 경로를 샘플링하여 가장 자주 등장한 최종 답을 선택합니다.",
+      "use_ko": "정의 및 작동 원리.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Normalize final answers before voting",
+      "example_en": "We would normalize final answers before voting so that equivalent currency amounts receive votes for the same candidate.",
+      "translation_ko": "같은 금액에 대한 서로 다른 표기가 동일 후보에 투표되도록 최종 답을 정규화하겠습니다.",
+      "use_ko": "가상의 구매 정산 검토 설계.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Aggregate votes across sampled outputs",
+      "example_en": "The system would aggregate votes across sampled outputs and select the candidate with the highest count.",
+      "translation_ko": "시스템은 샘플링한 출력의 표를 집계해 가장 높은 빈도의 후보를 선택하도록 설계하겠습니다.",
+      "use_ko": "빈도 기반 집계 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Treat agreement as a signal rather than proof of correctness",
+      "example_en": "We would treat agreement as a signal rather than proof of correctness because multiple samples can repeat the same wrong assumption.",
+      "translation_ko": "여러 샘플이 같은 잘못된 전제를 반복할 수 있으므로 답변 합의를 정답의 증명이 아닌 하나의 신호로 취급하겠습니다.",
+      "use_ko": "일관성의 한계 설명.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Balance the accuracy gain against additional inference cost",
+      "example_en": "We would balance the accuracy gain against additional inference cost when deciding how many samples to generate.",
+      "translation_ko": "생성할 샘플 수를 결정할 때 정확도 개선과 추가 추론 비용을 함께 고려하겠습니다.",
+      "use_ko": "샘플링 예산의 의사결정 기준.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Compare paired outputs on the same inputs",
+      "example_en": "We would compare paired outputs on the same inputs to see which settlement cases improve or deteriorate under voting.",
+      "translation_ko": "동일 입력에 대한 결과를 짝지어 비교해 투표 방식에서 어떤 정산 사례가 개선되거나 악화되는지 확인하겠습니다.",
+      "use_ko": "12월 21일 제공 표현의 3일 복습 및 가상 평가 설계.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원/비전공 현업 — 45초 브리핑 (가상 구매 정산 검토)",
+      "example_en": "I recommend testing multiple model attempts on ambiguous settlement cases before expanding the review assistant. Instead of relying on one generated answer, self-consistency draws several samples from the same model and selects the most frequent answer after normalizing equivalent values. Agreement does not establish that an amount is correct, so we would still reconcile it against the approved invoice and payment records. We should compare accuracy, review effort, and cost per resolved case with a single-attempt baseline. If the incremental benefit does not justify the cost, we should keep the simpler approach.",
+      "translation_ko": "정산 검토 지원 도구를 확대하기 전에 모호한 정산 사례에서 여러 번 모델을 실행하는 방식을 시험할 것을 권합니다. 단일 답변에 의존하지 않고 동일 모델에서 여러 샘플을 뽑은 뒤 동등한 값을 정규화하고 가장 빈번한 답을 선택합니다. 합의가 금액의 정확성을 입증하지는 않으므로 승인된 송장 및 지급 기록과 대조하겠습니다. 단일 실행 기준안과 정확도, 검토 공수, 해결 건당 비용을 비교하고 추가 편익이 비용을 정당화하지 못하면 더 단순한 방식을 유지하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would fix the prompt and model version, sample N completions, parse canonical answer values, define a tie policy, and compare accuracy and total generated tokens across sample budgets.",
+      "translation_ko": "프롬프트와 모델 버전을 고정하고 N개 출력을 샘플링해 표준화된 최종 값을 추출하고 동률 처리 규칙을 정의한 뒤, 샘플 예산별 정확도와 총 생성 토큰을 비교하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 무역기업에서 계약 조건에 따라 선적 지연 클레임의 책임 유형을 분류하는 Agent를 운영합니다. 개발팀은 동일 모델의 답변 다섯 개를 투표하면 한 번 실행하는 것보다 신뢰할 만하다고 주장합니다. 현업 책임자는 전체 적용, 어려운 건에만 적용, 현행 유지 중 선택해야 합니다. 실제 오류 유형, 전문가 정답 데이터, 추가 비용 및 검토 여력은 미확인입니다.",
+    "question_en": "Should we use five sampled answers for every shipment-claim classification, reserve voting for difficult cases, or keep the single-attempt workflow? How would you establish whether agreement actually improves business accuracy and justifies the additional cost?",
+    "required_expression": "Sample multiple reasoning paths and select the most frequent answer",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄을 작성하세요: (1) 권고를 바꿀 확인 질문 1개, (2) 잠정 가설 1개, (3) 첫 번째 이슈와 검증 근거 또는 반증 기준, (4) 나머지 이슈와 검증 근거 또는 반증 기준(총 2~3개 가지, 중복·누락 점검), (5) 잠정 권고 및 가장 먼저 수행할 검증. E1과 E2~E6 중 하나를 변형해 사용하고, 5줄을 바탕으로 원고를 읽지 않고 결론→작동 원리·근거→실무 판단 순으로 최대 1분 브리핑하세요. 답변 합의와 전문가 정답에 대한 정확도를 구별하고, 미확인 오류율·비용·검토 기준을 지어내지 마세요. E6 선택 시 12월 21일 제공 표현의 복습입니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google Research / Brain Team",
+      "authors": [
+        "Xuezhi Wang",
+        "Jason Wei",
+        "Dale Schuurmans",
+        "Quoc Le",
+        "Ed H. Chi",
+        "Sharan Narang",
+        "Aakanksha Chowdhery",
+        "Denny Zhou"
+      ],
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "type": "ICLR 2023 conference paper (arXiv preprint first posted 2022-03-21)",
+      "published": "2022-03-21",
+      "updated": null,
+      "accessed_on": "2026-12-24",
+      "supports": "Section 2 and Figure 1: sample reasoning paths, extract comparable final answers and aggregate by unweighted vote; Section 3.1: inference without fine-tuning. Conference PDF: https://openreview.net/references/pdf?id=xIxIkdndPl"
+    },
+    {
+      "id": "S2",
+      "organization": "NTU Singapore / KTH Royal Institute of Technology / Microsoft",
+      "authors": [
+        "Colin Hong",
+        "Xu Guo",
+        "Anand Chaanan Singh",
+        "Esha Choukse",
+        "Dmitrii Ustiugov"
+      ],
+      "title": "Slim-SC: Thought Pruning for Efficient Scaling with Self-Consistency",
+      "url": "https://aclanthology.org/2025.emnlp-main.1750/",
+      "type": "EMNLP 2025 peer-reviewed conference paper",
+      "published": "2025-11",
+      "updated": null,
+      "accessed_on": "2026-12-24",
+      "supports": "Sections 2.1–2.4: plurality voting, probabilistic advantage of correct answers, computational overhead and correct candidates being outvoted. PDF: https://aclanthology.org/2025.emnlp-main.1750.pdf"
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-24 Google Research 공식 연구 페이지와 arXiv 원문, ICLR 2023 conference PDF의 Figure 1 및 2절(2–3쪽) 스크린샷, ACL Anthology 원문과 EMNLP 2025 PDF 2.1–2.4절 및 2쪽 스크린샷을 확인했습니다. Microsoft Research의 공동 연구 게시 페이지도 교차 확인했습니다. 직접 인용·정량적 실험 결과는 사용하지 않았습니다. 수정일과 EMNLP 정확한 게시일(일 단위)은 미확인입니다. 모든 업무 사례 및 평가 설계는 가상 제안이며 과거 표현의 숙달은 확인되지 않았습니다.",
+  "review_of": [
+    "nsi-2026-12-21"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-24.md"
+}

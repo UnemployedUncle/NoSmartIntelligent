@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Self-consistency decoding (SC) — selecting answers across sampled reasoning paths | Sample multiple reasoning paths and select the most frequent answer | Google Research / Brain Team | [학습 카드](2026/12/2026-12-24.md) | [JSON](../records/2026/12/2026-12-24.json) |
 | 2026-12-23 | Chunked prefill — interleaving prompt processing with token generation | Split prompt processing into smaller scheduling steps | NVIDIA Technical Blog | [학습 카드](2026/12/2026-12-23.md) | [JSON](../records/2026/12/2026-12-23.json) |
 | 2026-12-22 | Durable execution — recovering agent workflows from persisted progress | Persist workflow progress and resume from a durable checkpoint | AWS Compute Blog | [학습 카드](2026/12/2026-12-22.md) | [JSON](../records/2026/12/2026-12-22.json) |
 | 2026-12-21 | Ablation study — isolating the contribution of agent components | Isolate the contribution of a component by removing or replacing it | OpenAI / Spinning Up | [학습 카드](2026/12/2026-12-21.md) | [JSON](../records/2026/12/2026-12-21.json) |
