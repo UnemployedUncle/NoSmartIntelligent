@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-26",
+  "date": "2026-12-26",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.26 (토) — Concept Drift",
+  "topic": "Concept drift — changes in the conditional target distribution",
+  "term": {
+    "en": "Concept drift",
+    "abbreviation": null,
+    "ko": "개념 드리프트(입력과 정답의 관계 변화, 풀이)",
+    "definition_ko": "Concept drift는 시간에 따라 동일한 입력 조건에서 목표값의 조건부 분포 P(Y|X)가 변하는 현상이다. 여기서는 입력 분포가 동시에 변할 수도 있는 넓은 의미의 조건부 분포 변화를 사용하며, 학습된 관계가 현재 환경에 여전히 유효한지 검증해야 한다.",
+    "distinction_ko": "Covariate shift는 입력 분포 P(X)가 변하지만 P(Y|X)는 유지되는 경우다. 입력 분포 모니터링만으로 concept drift를 확인할 수 없으며, 정확도 하락 자체도 원인의 증거로 충분하지 않다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Learn a relationship that may change over time",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Learn a relationship that may change over time",
+      "example_en": "A predictive model learns a relationship between inputs and outcomes that may change over time.",
+      "translation_ko": "예측 모델은 시간에 따라 변할 수 있는 입력과 결과의 관계를 학습합니다.",
+      "use_ko": "개념 정의의 출발점",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Change the conditional distribution of the target",
+      "example_en": "Concept drift occurs when the conditional distribution of the target changes for the same input features.",
+      "translation_ko": "동일한 입력 특징에서 목표값의 조건부 분포가 달라질 때 개념 드리프트가 발생합니다.",
+      "use_ko": "정확한 기술 정의",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Distinguish changes in inputs from changes in their relationship with outcomes",
+      "example_en": "We would distinguish changes in input distributions from changes in how those inputs relate to inspection outcomes.",
+      "translation_ko": "입력 분포의 변화와 입력이 검사 결과와 맺는 관계의 변화를 구별하겠습니다.",
+      "use_ko": "경쟁 가설 구분",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Collect recent labeled outcomes",
+      "example_en": "We would collect recent labeled outcomes to check whether the same sensor readings now correspond to different defect risks.",
+      "translation_ko": "최근 정답 데이터를 수집하여 동일한 센서 측정값이 현재는 다른 불량 위험과 연결되는지 확인하겠습니다.",
+      "use_ko": "가상 제조 진단 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Validate a refreshed model on a later time window",
+      "example_en": "We would validate a refreshed model on a later time window before replacing the deployed version.",
+      "translation_ko": "배포 모델을 교체하기 전에 재학습 모델을 더 이후 시점의 데이터로 검증하겠습니다.",
+      "use_ko": "가상 재학습 검증 설계",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant by scoring the old and refreshed models on the same recent labeled cases.",
+      "translation_ko": "기존 모델과 재학습 모델을 동일한 최근 정답 사례에서 평가해 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "가상 비교 설계; 12월 25일 제공 표현의 1일 복습",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "executive / nontechnical (45-second briefing)",
+      "example_en": "I recommend checking recent inspection outcomes before retraining our defect prediction model. The same temperature and pressure readings may now correspond to different defect risks after a process change, even if the input distributions look similar. We would collect verified outcomes, check sensor and labeling integrity, and compare the existing model with a refreshed version on a later test period. If the refreshed model improves defect detection without exceeding our false-alarm tolerance or operating budget, we should consider replacing the current model. Otherwise, we should address the underlying issue first.",
+      "translation_ko": "불량 예측 모델을 재학습하기 전에 최근 검사 결과를 확인할 것을 권합니다. 공정 변경 후 입력 분포가 비슷해도 동일한 온도와 압력이 다른 불량 위험과 연결될 수 있습니다. 검증된 정답을 확보하고 센서와 라벨의 무결성을 점검한 뒤 더 이후의 평가 기간에서 기존 모델과 재학습 모델을 비교합니다. 오탐 허용치와 운영 예산을 지키면서 불량 탐지가 개선되면 교체를 고려하고, 그렇지 않으면 근본 문제를 먼저 해결합니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "technical team",
+      "example_en": "We would compare recent and historical labeled cohorts within comparable feature ranges, audit label definitions and sensor pipelines, and test both model versions on a held-out future window.",
+      "translation_ko": "비교 가능한 특징 범위에서 최근 및 과거 라벨 집단을 비교하고, 라벨 정의와 센서 파이프라인을 점검한 뒤 이후 시점의 홀드아웃 데이터에서 두 모델을 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 유통기업에서 납품 지연 예측 모델의 최근 정확도가 낮아졌다. 공급사와 주문의 주요 입력 분포는 안정적으로 보이지만 운송 정책이 변경되었다. 운영 책임자는 재학습, 데이터 파이프라인 수정, 현행 모델 유지 중 선택해야 한다. 최신 정답의 확보율, 입력 품질, 비용과 허용 오류율은 미확인이다.",
+    "question_en": "Our delivery-delay model is losing accuracy even though the main input distributions look stable. Should we retrain it now, fix the data pipeline, or keep the current model, and what evidence would distinguish concept drift from a data-quality problem?",
+    "required_expression": "Learn a relationship that may change over time",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "E1과 E2~E6 중 하나를 변형해 사용한다. 영어 5줄: (1) 권고를 바꿀 확인 질문, (2) 잠정 가설, (3) 첫 번째 이슈와 검증 근거 또는 반증 기준, (4) 나머지 이슈와 검증 근거 또는 반증 기준(총 2~3개 가지, 중복·누락 점검), (5) 잠정 권고 및 우선 검증. 이후 원고 없이 최대 1분 브리핑: 결론→작동 원리·근거→실무 판단. 입력 분포의 안정성과 조건부 관계의 안정성을 구별하고, 관측 사실·가설·다음 확인을 구분한다. 성능 수치나 비용을 꾸며내지 않는다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "AWS Artificial Intelligence Blog",
+      "authors": [
+        "Vinay Hanumaiah"
+      ],
+      "title": "Bring your own container to project model accuracy drift with Amazon SageMaker Model Monitor",
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-your-own-container-to-project-model-accuracy-drift-with-amazon-sagemaker-model-monitor/",
+      "type": "official engineering article",
+      "published": "2021-07-26",
+      "updated": null,
+      "accessed_on": "2026-12-26",
+      "supports": "Types of data drift: concept shift, covariate shift; Model Monitor: ground-truth labels and model quality."
+    },
+    {
+      "id": "S2",
+      "organization": "MIT CSAIL / Introduction to Data-Centric AI",
+      "authors": [],
+      "title": "Class Imbalance, Outliers, and Distribution Shift",
+      "url": "https://dcai.csail.mit.edu/2024/imbalance-outliers-shift/",
+      "type": "university course notes (2024 edition)",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-26",
+      "supports": "Distribution shift: conditional target distribution, pure concept shift, unlabeled monitoring limitations."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-26 AWS 저자 본문 Types of data drift 및 Model Monitor, MIT 2024 강의 Distribution shift 및 Detecting and addressing distribution shift 본문 확인. AWS 수정일, MIT 개인 저자·정확한 게시일·수정일 미확인. MIT의 순수 concept shift 정의는 입력 분포 불변을 전제하며, 이 카드에서는 AWS의 관계 변화 및 MIT의 복합 변화 사례에 맞춰 조건부 분포 변화로 정의한다. 성능 수치는 인용하지 않았고 사례와 실험은 가상이다. E6은 이전 제공 표현의 복습이며 숙달 여부는 미확인.",
+  "review_of": [
+    "nsi-2026-12-25"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-26.md"
+}
