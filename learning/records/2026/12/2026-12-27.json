@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-27",
+  "date": "2026-12-27",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.27 (일) — Self-consistency Decoding",
+  "topic": "Self-consistency decoding (SC) — Sunday review: agreement versus correctness",
+  "term": {
+    "en": "Self-consistency decoding",
+    "abbreviation": "SC",
+    "ko": "자기 일관성 기반 디코딩(풀이)",
+    "definition_ko": "동일 질문을 하나의 모델에서 여러 번 샘플링하여 다양한 추론 경로를 생성하고, 추출한 최종 답 중 가장 빈번한 후보를 선택하는 추론 시점 기법이다. 기본 빈도 투표는 비교 가능한 답변 형식과 유효 추출 및 동률 처리 규칙을 필요로 한다.",
+    "distinction_ko": "합의율은 유효 출력 중 선택된 답에 동의한 비율이지 검증된 정답일 확률이 아니다. 같은 모델이 공유하는 잘못된 전제나 누락으로 높은 합의에도 오답이 발생할 수 있다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Sample multiple reasoning paths and select the most frequent answer",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Sample multiple reasoning paths and select the most frequent answer",
+      "example_en": "Self-consistency decoding samples multiple reasoning paths from the same model and selects the most frequent final answer.",
+      "translation_ko": "자기 일관성 기반 디코딩은 동일 모델에서 여러 추론 경로를 샘플링하고 가장 빈번한 최종 답을 선택합니다.",
+      "use_ko": "개념 정의 및 12월 24일 제공 표현의 3일 복습.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Map each sampled answer to a canonical label",
+      "example_en": "We would map each sampled answer to a canonical label before voting on the return disposition.",
+      "translation_ko": "반품 처리 유형에 투표하기 전에 각 샘플 답변을 표준 라벨에 매핑하겠습니다.",
+      "use_ko": "가상 분류 업무의 정규화 설계.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Exclude invalid extractions from the vote and track their frequency",
+      "example_en": "We would exclude invalid extractions from the vote and track their frequency separately.",
+      "translation_ko": "유효하지 않은 추출 결과는 투표에서 제외하고 그 빈도를 별도로 추적하겠습니다.",
+      "use_ko": "가상 집계 로직과 분모 관리; 실패율을 숨기지 않음.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Distinguish high agreement from low error risk",
+      "example_en": "We would distinguish high agreement from low error risk when setting the automatic acceptance criteria.",
+      "translation_ko": "자동 통과 기준을 설정할 때 높은 합의와 낮은 오류 위험을 구분하겠습니다.",
+      "use_ko": "합의율의 한계 설명.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Verify the winning answer against independent evidence",
+      "example_en": "We would verify the winning answer against the current return policy and the inspection record.",
+      "translation_ko": "가장 많은 표를 얻은 답을 최신 반품 정책과 검사 기록에 대조하여 검증하겠습니다.",
+      "use_ko": "가상 업무의 외부 근거 검증.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Measure the error rate among automatically accepted cases",
+      "example_en": "We would measure the error rate among automatically accepted cases on a separate labeled test set.",
+      "translation_ko": "별도의 정답이 있는 평가 데이터에서 자동 통과한 사례의 오류율을 측정하겠습니다.",
+      "use_ko": "가상 자동 통과 기준 검증.",
+      "source_ids": [
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원/비전공 현업 — 45초 브리핑 (공급사 서류 검토)",
+      "example_en": "I recommend using repeated model outputs as a screening signal, not as a substitute for document verification. Self-consistency generates several answers from the same model and chooses the one that appears most often after standardization. Even unanimous answers can be wrong if the model overlooks the same missing certificate every time. We should compare the single-answer baseline with voting and document checks on independently reviewed supplier cases. If the combined workflow reduces errors at an acceptable review cost, we should expand it; otherwise, we should retain manual checks.",
+      "translation_ko": "반복 출력은 서류 검증을 대체하는 것이 아니라 선별 신호로 활용할 것을 권합니다. 동일 모델의 여러 답변을 표준화하여 가장 빈번한 답을 선택합니다. 매번 동일한 누락 인증서를 놓친다면 전원 합의도 오답일 수 있습니다. 독립적으로 검수된 공급사 사례에서 단일 응답 기준안과 투표·서류 검증 방식을 비교합니다. 허용 가능한 검토 비용으로 오류가 감소하면 확대하고, 그렇지 않으면 수동 검사를 유지하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would fix the model and prompt, log every sample and parsing failure, apply a deterministic tie policy, and report accepted-case error and coverage on a held-out labeled set.",
+      "translation_ko": "모델과 프롬프트를 고정하고 각 샘플과 파싱 실패를 기록하며 결정적인 동률 처리 규칙을 적용한 후, 별도 정답 평가 세트에서 자동 통과 건의 오류율과 자동 통과 비율을 보고하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업이 설비 경보의 심각도를 분류하는 Agent를 검토한다. 개발팀은 동일 모델의 다섯 답변이 모두 일치하면 사람이 검토하지 않고 자동 통과시키자고 제안했다. 독립적으로 검수한 정답, 중대 경보 누락 비용, 센서·정비 기록의 완전성과 현업 검토 여력은 미확인이다. 운영 책임자는 합의만으로 자동 통과, 외부 기록 검증 후 조건부 통과, 현행 사람 검토 유지 중 결정해야 한다.",
+    "question_en": "Our maintenance team proposes automatically accepting an alarm severity label whenever all five model samples agree. Would you approve that policy, add an independent verification step, or retain human review? What evidence would change your recommendation?",
+    "required_expression": "Sample multiple reasoning paths and select the most frequent answer",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄로 작성: 1) 권고를 바꿀 확인 질문 1개, 2) 잠정 가설 1개, 3) 첫 번째 이슈와 검증 근거 또는 반증 기준, 4) 나머지 이슈와 검증 근거 또는 반증 기준(총 2~3개 가지, 중복·누락 점검), 5) 잠정 권고와 우선 검증. E1과 E2~E6 중 하나를 변형해 사용한다. 합의와 정답을 구분하고 확인된 사실·가정·미확인을 분리하며 없는 성능·비용·허용 위험 수치를 만들지 않는다. 작성 후 원고 없이 결론→작동 원리·근거→실무 판단 순으로 최대 1분 고객 브리핑을 한다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Google Research / Brain Team",
+      "authors": [
+        "Xuezhi Wang",
+        "Jason Wei",
+        "Dale Schuurmans",
+        "Quoc V. Le",
+        "Ed H. Chi",
+        "Sharan Narang",
+        "Aakanksha Chowdhery",
+        "Denny Zhou"
+      ],
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "type": "ICLR 2023 conference paper; arXiv preprint first posted 2022",
+      "published": "2022-03-21",
+      "updated": null,
+      "accessed_on": "2026-12-27",
+      "supports": "Section 2: sample-and-aggregate mechanism, task-dependent answer parsing, unweighted voting. Google Research publication page also checked; OpenReview PDF text accessed but screenshot blocked."
+    },
+    {
+      "id": "S2",
+      "organization": "Yonsei University / University of Toronto / ACL",
+      "authors": [
+        "Minje Kim",
+        "Keeheon Lee",
+        "Chi-Guhn Lee"
+      ],
+      "title": "Agreement Is Not Truth: Characterizing and Controlling Consistent-but-Wrong Reasoning in LLMs",
+      "url": "https://aclanthology.org/2026.emnlp-main.631/",
+      "type": "EMNLP 2026 conference proceedings (October 2026; exact publication day unconfirmed)",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-27",
+      "supports": "Sections 1, 4.1–4.2: consistent-but-wrong reasoning, valid-extraction denominator, conditional error among high-agreement instances. PDF pages 1 and 4 visually checked."
+    }
+  ],
+  "source_verification": "partial",
+  "verification_notes": "2026-12-27 S1의 Google Research 공식 연구 페이지, arXiv의 본문 렌더링 2절 및 OpenReview ICLR 논문 텍스트를 확인했다. OpenReview PDF의 2·3쪽 스크린샷은 브라우저 검증 화면으로 막혔고 arXiv PDF 직접 접근도 실패하여 시각 검증은 미완료(partial). S2는 ACL 원문 및 PDF 1·4쪽 스크린샷을 확인했다. S1 수정일과 S2 정확한 게시일·수정일은 미확인(null). 정량 연구 결과는 인용하지 않으며 사례와 설계는 가상이다. 준비 자료의 검증 및 저장과 사용자 학습 완료는 별개다.",
+  "review_of": [
+    "nsi-2026-12-24"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-27.md"
+}

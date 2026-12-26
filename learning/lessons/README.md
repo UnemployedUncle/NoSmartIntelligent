@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | Self-consistency decoding (SC) — Sunday review: agreement versus correctness | Sample multiple reasoning paths and select the most frequent answer | Google Research / Brain Team | [학습 카드](2026/12/2026-12-27.md) | [JSON](../records/2026/12/2026-12-27.json) |
 | 2026-12-26 | Concept drift — changes in the conditional target distribution | Learn a relationship that may change over time | AWS Artificial Intelligence Blog | [학습 카드](2026/12/2026-12-26.md) | [JSON](../records/2026/12/2026-12-26.json) |
 | 2026-12-25 | Trajectory evaluation — checking agent actions against behavioral constraints | Evaluate the sequence of actions against behavioral constraints | NVIDIA Technical Blog | [학습 카드](2026/12/2026-12-25.md) | [JSON](../records/2026/12/2026-12-25.json) |
 | 2026-12-24 | Self-consistency decoding (SC) — selecting answers across sampled reasoning paths | Sample multiple reasoning paths and select the most frequent answer | Google Research / Brain Team | [학습 카드](2026/12/2026-12-24.md) | [JSON](../records/2026/12/2026-12-24.json) |

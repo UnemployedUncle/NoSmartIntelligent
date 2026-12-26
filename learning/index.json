@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-26",
+  "last_lesson_date": "2026-12-27",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-27",
+      "date": "2026-12-27",
+      "topic": "Self-consistency decoding (SC) — Sunday review: agreement versus correctness",
+      "core_expression": "Sample multiple reasoning paths and select the most frequent answer",
+      "primary_source": "Google Research / Brain Team",
+      "markdown_path": "learning/lessons/2026/12/2026-12-27.md",
+      "record_path": "learning/records/2026/12/2026-12-27.json",
+      "source_verification": "partial"
+    },
     {
       "lesson_id": "nsi-2026-12-26",
       "date": "2026-12-26",
