@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-28",
+  "date": "2026-12-28",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.28 (월) — Hybrid Retrieval",
+  "topic": "Hybrid retrieval — combining lexical and semantic search",
+  "term": {
+    "en": "Hybrid retrieval",
+    "abbreviation": null,
+    "ko": "하이브리드 검색 (어휘·의미 검색 결합, 풀이)",
+    "definition_ko": "Hybrid retrieval은 동일 질의에 대해 어휘 기반 검색과 임베딩 기반 의미 검색을 수행한 뒤 두 후보 목록을 하나의 순위 목록으로 결합하는 검색 설계 방식입니다. 순위 기반 결합이나 점수 정규화 후 결합을 사용할 수 있으며, 성능은 질의 유형, 색인 범위, 후보 수 및 결합 방식에 따라 달라집니다.",
+    "distinction_ko": "검색 실패(retrieval miss)와 검색 가능한 원천 근거의 부재는 다릅니다. 하이브리드 검색은 접근 권한이 있는 색인 내 관련 문서를 놓치는 문제를 완화할 수 있지만, 색인에 없거나 접근할 수 없는 문서를 만들어내지는 못합니다. 검색 결과가 없다는 사실만으로 원천 문서가 없다고 단정할 수도 없습니다.",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "core_expression": "Combine lexical and semantic retrieval into a single ranked result set",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Combine lexical and semantic retrieval into a single ranked result set",
+      "example_en": "Hybrid retrieval combines lexical and semantic retrieval into a single ranked result set.",
+      "translation_ko": "하이브리드 검색은 어휘 검색과 의미 검색을 하나의 순위 목록으로 결합합니다.",
+      "use_ko": "기술 정의와 작동 원리.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Preserve matches on domain-specific terms",
+      "example_en": "Lexical retrieval helps preserve matches on domain-specific terms such as contract codes.",
+      "translation_ko": "어휘 검색은 계약 코드와 같은 도메인 특화 용어의 일치를 유지하는 데 도움이 됩니다.",
+      "use_ko": "식별자·전문 용어 검색 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Recover relevant passages despite differences in wording",
+      "example_en": "Semantic retrieval helps recover relevant passages despite differences in wording between the query and the document.",
+      "translation_ko": "의미 검색은 질의와 문서의 표현이 달라도 관련 구절을 찾는 데 도움이 됩니다.",
+      "use_ko": "표현 차이로 인한 누락 설명.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Fuse rankings rather than directly add incompatible scores",
+      "example_en": "We would fuse rankings rather than directly add BM25 scores to embedding similarity scores.",
+      "translation_ko": "BM25 점수와 임베딩 유사도 점수를 직접 더하는 대신 순위를 결합하겠습니다.",
+      "use_ko": "서로 다른 점수 체계의 결합 설계.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Distinguish a retrieval miss from missing source evidence",
+      "example_en": "We would distinguish a retrieval miss from missing source evidence by checking whether the relevant contract is indexed and accessible.",
+      "translation_ko": "관련 계약서가 색인되어 있고 접근 가능한지 확인하여 검색 누락과 원천 근거 부재를 구별하겠습니다.",
+      "use_ko": "가상 실패 원인 진단.",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant when comparing lexical, vector and hybrid retrieval on the same judged queries.",
+      "translation_ko": "동일한 관련성 판정 질의에서 어휘·벡터·하이브리드 검색을 비교할 때 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "12월 21일 제공 표현의 7일 복습; 동일 조건 비교.",
+      "source_ids": [
+        "S3"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "executive / business user (45-second briefing)",
+      "example_en": "I recommend testing hybrid retrieval before replacing the search engine in our contract review assistant. Keyword retrieval helps locate specific clause references, while vector retrieval helps find passages expressed in different words. Combining their rankings may recover evidence that either method misses, but it will not recover an unindexed or inaccessible contract. We should compare the alternatives on the same reviewed queries and measure evidence coverage and response time. If the additional search improves coverage without breaching our service targets, we should adopt it; otherwise, we should retain the simpler approach.",
+      "translation_ko": "계약 검토 지원 도구의 검색 엔진을 교체하기 전에 하이브리드 검색을 시험할 것을 권합니다. 어휘 검색은 특정 조항 참조를 찾고 벡터 검색은 표현이 다른 구절을 찾는 데 도움이 됩니다. 순위를 결합하면 한 방식이 놓친 근거를 찾을 수 있지만, 색인되지 않았거나 접근할 수 없는 계약서는 찾을 수 없습니다. 동일한 검수 질의에서 대안을 비교해 근거 확보 범위와 응답 시간을 측정합니다. 서비스 목표를 지키면서 근거 확보가 개선되면 채택하고, 그렇지 않으면 더 단순한 방식을 유지합니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "audience": "technical team",
+      "example_en": "We would retrieve separate lexical and vector candidate lists under identical access filters, apply rank fusion, and evaluate top-k evidence recall and p95 retrieval latency against the single-retriever baselines.",
+      "translation_ko": "동일한 접근 권한 필터 아래 어휘·벡터 후보 목록을 각각 조회해 순위를 결합하고, 단일 검색 기준안 대비 상위 k개 근거 재현율과 p95 검색 지연을 평가하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 제조기업에서 설비 정비 매뉴얼을 검색하는 Agent를 운영합니다. 일부 오류 코드 검색에서는 관련 매뉴얼이 반환되지 않고, 자연어로 표현한 고장 증상 검색에서는 부적절한 문서가 반환됩니다. 현재는 벡터 검색만 사용합니다. 문서의 색인 여부, 접근 권한, 질의별 실패 원인, 지연 목표는 아직 확인되지 않았습니다. 운영 책임자는 현행 유지, 하이브리드 검색 도입 또는 문서 파이프라인 개선 중 첫 조치를 결정해야 합니다.",
+    "question_en": "Our maintenance assistant misses some error-code queries and returns irrelevant manuals for some symptom descriptions. Should we change the retrieval strategy or fix the document pipeline first, and what evidence would make you change your recommendation?",
+    "required_expression": "Combine lexical and semantic retrieval into a single ranked result set",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄(40~70단어를 목표로 필요시 조정): ① 권고를 바꿀 확인 질문 1개 ② 잠정 가설 1개 ③ 첫 이슈트리 가지와 검증 근거 ④ 나머지 1~2개 가지와 반증 기준 ⑤ 잠정 권고 및 가장 먼저 수행할 검증. E1과 E2~E6 중 하나를 변형해 사용하고, 가지 간 중복·누락을 점검하세요. 사실과 가정을 구분하며 수치나 기준을 꾸며내지 마세요. 그 후 원고를 읽지 않고 최대 1분간 결론→근거→실무 판단 순서로 브리핑하세요. 어떤 실패 유형에서 선택이 달라지는지 직접 설명하세요. 모범답안은 사용자 답변 전에 제시하지 않습니다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Microsoft Foundry Blog",
+      "authors": [
+        "alecberntson"
+      ],
+      "title": "Azure AI Search: Outperforming vector search with hybrid retrieval and reranking",
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-search-outperforming-vector-search-with-hybrid-retrieval-and-reranking/3929167",
+      "type": "official engineering experiment and design article",
+      "published": "2023-09-18",
+      "updated": null,
+      "accessed_on": "2026-12-28",
+      "supports": "§1, §3: keyword and vector retrieval, rank fusion, differences across query types and candidate limits."
+    },
+    {
+      "id": "S2",
+      "organization": "AWS Big Data Blog",
+      "authors": [
+        "Hajer Bouafif",
+        "Praveen Mohan Prasad"
+      ],
+      "title": "Hybrid Search with Amazon OpenSearch Service",
+      "url": "https://aws.amazon.com/blogs/big-data/hybrid-search-with-amazon-opensearch-service/",
+      "type": "official engineering article",
+      "published": "2024-03-19",
+      "updated": null,
+      "accessed_on": "2026-12-28",
+      "supports": "Hybrid search with OpenSearch Service: lexical and semantic retrieval, score normalization and combination."
+    },
+    {
+      "id": "S3",
+      "organization": "AWS Big Data Blog",
+      "authors": [
+        "Aruna Govindaraju",
+        "Utkarsh Agarwal",
+        "Sean Bjurstrom"
+      ],
+      "title": "Measuring and improving search quality with Amazon OpenSearch Service",
+      "url": "https://aws.amazon.com/blogs/big-data/measuring-and-improving-search-quality-with-amazon-opensearch-service/",
+      "type": "official engineering evaluation guide",
+      "published": "2026-08-31",
+      "updated": null,
+      "accessed_on": "2026-12-28",
+      "supports": "Evaluating search quality; From measurement to improvement: fixed query sets, relevance judgments, comparing retrieval configurations."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-28 S1 §1·§3, S2 Hybrid search with OpenSearch Service, S3 Evaluating search quality 및 From measurement to improvement의 공식 HTML 본문 확인. S1 저자는 게시자 표기(alecberntson)로 기록; 수정일은 모두 미확인. S1 추가 위치 재열람은 접근 오류였으나 필요한 §1·§3 본문은 최초 열람에서 확보. 동료심사 결과·제품 성능 수치 인용 없음. 업무 사례와 평가 설계는 가상 제안. 12월 21일 E2를 E6으로 복습.",
+  "review_of": [
+    "nsi-2026-12-21"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-28.md"
+}
