@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-30",
+  "date": "2026-12-30",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.30 (수) — Activation Checkpointing",
+  "topic": "Activation checkpointing (AC) — trading retained activation memory for recomputation",
+  "term": {
+    "en": "Activation checkpointing",
+    "abbreviation": "AC",
+    "ko": "활성값 체크포인팅(풀이)",
+    "definition_ko": "신경망 학습에서 순전파 중 역전파에 필요한 중간 활성값 일부를 저장하지 않고, 선택한 경계의 입력 등을 보존하여 역전파 때 필요한 값을 재계산하는 기법이다. 재계산에 연산이 추가되는 대신 저장된 활성값 메모리를 줄일 수 있으며, 실제 최대 GPU 메모리 감소는 모델과 실행 방식에 따라 다르다.",
+    "distinction_ko": "Activation checkpointing은 한 학습 스텝 내부의 활성값 보관 방식을 바꾸는 기법이다. Training checkpoint는 장애 후 학습 재개를 위해 모델·옵티마이저 등의 상태를 저장하는 것으로 목적과 저장 대상이 다르다.",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "core_expression": "Recompute intermediate activations instead of retaining them",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Recompute intermediate activations instead of retaining them",
+      "example_en": "Activation checkpointing recomputes intermediate activations during backpropagation instead of retaining all of them from the forward pass.",
+      "translation_ko": "활성값 체크포인팅은 순전파의 중간 활성값을 모두 보존하는 대신 역전파에서 일부를 재계산합니다.",
+      "use_ko": "기술 정의와 작동 원리",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Retain only the inputs needed to reconstruct a checkpointed region",
+      "example_en": "For a checkpointed encoder block, we would retain its inputs and reconstruct the required intermediate values during backward computation.",
+      "translation_ko": "체크포인팅한 인코더 블록의 입력을 보존하고 역전파에서 필요한 중간값을 재구성하겠습니다.",
+      "use_ko": "선택 영역의 저장·재계산 설명",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Trade additional computation for a smaller activation memory footprint",
+      "example_en": "The training pipeline trades additional computation for a smaller activation memory footprint when it recomputes discarded tensors.",
+      "translation_ko": "학습 파이프라인은 보존하지 않은 텐서를 재계산하여 추가 연산을 감수하는 대신 활성값 메모리를 줄입니다.",
+      "use_ko": "자원 절충관계 설명",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Recompute selectively rather than checkpoint every layer",
+      "example_en": "We would recompute selectively rather than checkpoint every layer if a few operations account for most of the retained activation memory.",
+      "translation_ko": "일부 연산이 보존 활성값 메모리의 대부분을 차지한다면 모든 층을 체크포인팅하기보다 선별적으로 재계산하겠습니다.",
+      "use_ko": "최적화 범위 선택 제안",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Measure the actual peak across the entire training step",
+      "example_en": "We would measure the actual peak across the entire training step because recomputation can shift the memory peak into the backward pass.",
+      "translation_ko": "재계산이 메모리 최고점을 역전파로 옮길 수 있으므로 전체 학습 스텝의 실제 최대 메모리를 측정하겠습니다.",
+      "use_ko": "실제 메모리 절감의 검증",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant by comparing checkpointing policies on the same model, hardware, sequence lengths and effective batch size.",
+      "translation_ko": "동일 모델·하드웨어·시퀀스 길이·유효 배치 크기에서 체크포인팅 정책을 비교해 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "통제된 비교 실험; 12월 29일 제공 표현의 1일 복습",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "Executive / 45-second briefing",
+      "example_en": "I would test activation checkpointing before adding GPUs to our visual inspection model's training setup. During training, we keep intermediate values to calculate gradients later. Instead of storing every value, checkpointing lets us recreate selected values when they are needed. That frees some memory but adds computation, and it does not necessarily lower the peak across the entire step. We should compare peak memory, training time and validation quality at the same workload. If a checkpointing policy fits the required workload within our memory and time budgets, we can avoid unnecessary capacity expansion.",
+      "translation_ko": "영상 검사 모델의 학습용 GPU를 증설하기 전에 활성값 체크포인팅을 시험하겠습니다. 학습 중 나중에 기울기를 계산하기 위해 중간값을 보관하는데, 모든 값을 저장하는 대신 필요한 시점에 일부를 재생성할 수 있습니다. 메모리는 줄일 수 있지만 추가 연산이 발생하고 전체 스텝의 최고점이 반드시 낮아지지는 않습니다. 동일 부하에서 최대 메모리, 학습 시간, 검증 품질을 비교한 뒤 필요한 학습 부하가 메모리와 시간 예산에 들어오면 불필요한 증설을 피할 수 있습니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "audience": "Engineering",
+      "example_en": "We would profile forward and backward memory peaks, compare no-checkpoint and selective-recomputation policies where feasible, and check gradient and loss agreement within a defined numerical tolerance before benchmarking training throughput.",
+      "translation_ko": "순전파와 역전파의 최대 메모리를 프로파일링하고 가능한 경우 체크포인팅 미적용과 선택적 재계산 정책을 비교한 뒤, 정해진 수치 허용 오차에서 기울기와 손실의 일치 여부를 확인하고 학습 처리량을 측정하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 유통기업이 긴 상품 설명을 처리하는 수요 예측용 신경망을 학습한다. 목표 시퀀스 길이에서 GPU 메모리 부족 오류가 보고되었으나, 원인이 활성값·가중치·옵티마이저 상태·일시적 버퍼 중 무엇인지는 미확인이다. 팀은 활성값 체크포인팅, 더 짧은 입력, GPU 증설 중 첫 조치를 정해야 한다. 비용·정확도·완료 기한 기준도 미확인이다.",
+    "question_en": "Our demand forecasting model runs out of GPU memory at the required sequence length. Would you test activation checkpointing, shorten the inputs, or add GPU capacity first, and what evidence would change your recommendation?",
+    "required_expression": "Recompute intermediate activations instead of retaining them",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄, 약 40~70단어: 1) 권고를 바꿀 확인 질문, 2) 잠정 가설, 3) 첫 번째 이슈트리 가지와 검증 근거, 4) 나머지 가지(총 2~3개)와 반증 기준, 5) 잠정 권고와 우선 검증. 핵심 표현 E1과 선택 표현 하나를 변형해 사용한다. 이후 원고 없이 최대 1분 브리핑: 결론 → 작동 원리·근거 → 판단. 메모리 부족 원인을 확정하지 않고, 입력 축소의 업무 품질 영향 및 학습 비용·기한을 포함해 무엇이 권고를 바꿀지 설명한다. 확인되지 않은 수치는 만들지 않는다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "PyTorch Foundation",
+      "authors": [
+        "PyTorch Foundation"
+      ],
+      "title": "Current and New Activation Checkpointing Techniques in PyTorch",
+      "url": "https://pytorch.org/blog/activation-checkpointing-techniques/",
+      "type": "official engineering blog",
+      "published": "2025-03-05",
+      "updated": null,
+      "accessed_on": "2026-12-30",
+      "supports": "Activation Memory Basics, Activation Checkpointing, Selective Activation Checkpoint: saved tensors, recomputation and selective policies. The page also displays 2026-04-17, but the extracted page does not explicitly label the second date."
+    },
+    {
+      "id": "S2",
+      "organization": "NVIDIA",
+      "authors": [],
+      "title": "Activation Recomputation — Megatron Bridge 0.5.0",
+      "url": "https://docs.nvidia.com/nemo/megatron-bridge/0.5.0/training/activation-recomputation.html",
+      "type": "official technical guide",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2026-12-30",
+      "supports": "Activation recomputation and selective versus full granularity; choice based on model and actual memory pressure."
+    },
+    {
+      "id": "S3",
+      "organization": "Jane Street",
+      "authors": [
+        "James Somers"
+      ],
+      "title": "Trading off compute for memory with activation checkpointing",
+      "url": "https://blog.janestreet.com/trading-off-compute-for-memory-with-activation-checkpointing/",
+      "type": "engineering case study",
+      "published": "2026-09-30",
+      "updated": null,
+      "accessed_on": "2026-12-30",
+      "supports": "Memory and recompute cost: peak memory may move into recomputation; full graph and runtime measurement matter."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-30에 공식 HTML 3개 관련 본문을 열어 확인. 실험 성능 수치는 인용하지 않음. S1의 두 번째 표시 날짜(2026-04-17)는 수정일이라는 명시 라벨이 확인되지 않아 updated=null. S2 게시·수정일과 개인 저자 미확인, S3 수정일 미확인. 예시와 평가 설계는 가상이며 실제 모델 시험을 수행하지 않음.",
+  "review_of": [
+    "nsi-2026-12-29"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-30.md"
+}
