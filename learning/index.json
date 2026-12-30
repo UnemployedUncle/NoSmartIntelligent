@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-30",
+  "last_lesson_date": "2026-12-31",
   "lessons": [
+    {
+      "lesson_id": "nsi-2026-12-31",
+      "date": "2026-12-31",
+      "topic": "Context compaction — preserving task state within a limited context window",
+      "core_expression": "Carry forward task-relevant state in a more compact representation",
+      "primary_source": "Anthropic Engineering",
+      "markdown_path": "learning/lessons/2026/12/2026-12-31.md",
+      "record_path": "learning/records/2026/12/2026-12-31.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-30",
       "date": "2026-12-30",

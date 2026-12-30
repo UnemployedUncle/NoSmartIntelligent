@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2026-12-31",
+  "date": "2026-12-31",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2026.12.31 (목) — Context Compaction",
+  "topic": "Context compaction — preserving task state within a limited context window",
+  "term": {
+    "en": "Context compaction",
+    "abbreviation": null,
+    "ko": "문맥 압축(풀이)",
+    "definition_ko": "장시간 실행되는 Agent에서 이전 대화·도구 결과 등 누적된 문맥을 더 짧은 표현으로 대체하여 후속 실행에 필요한 상태를 전달하는 기법이다. 요약문을 사용하는 방식과 모델이 생성한 별도의 압축 상태 표현을 사용하는 방식이 있으며, 보존되는 정보는 구현에 따라 다르다.",
+    "distinction_ko": "문맥 압축은 다음 모델 호출에 제공할 정보를 줄이는 작업이고, 외부 상태 저장은 업무의 원본 기록을 별도로 유지하는 작업이다. 압축 표현만으로 계약 조건, 승인 상태 또는 원문 증거가 정확히 보존된다고 가정해서는 안 된다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Carry forward task-relevant state in a more compact representation",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Carry forward task-relevant state in a more compact representation",
+      "example_en": "Context compaction carries forward task-relevant state in a more compact representation so that an agent can continue a long-running workflow.",
+      "translation_ko": "문맥 압축은 장시간 워크플로를 이어갈 수 있도록 업무 관련 상태를 더 짧은 표현으로 전달합니다.",
+      "use_ko": "개념 정의 및 작동 원리",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Preserve unresolved decisions and binding constraints",
+      "example_en": "We would preserve unresolved decisions and binding constraints when summarizing earlier supplier discussions.",
+      "translation_ko": "이전 공급사 논의를 요약할 때 미해결 결정 사항과 반드시 지켜야 할 제약을 보존하겠습니다.",
+      "use_ko": "압축 시 보존 범위 설계",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Discard redundant details without losing critical information",
+      "example_en": "We would test whether the compaction policy discards redundant details without losing critical information.",
+      "translation_ko": "압축 정책이 핵심 정보를 잃지 않으면서 중복된 세부사항을 제거하는지 시험하겠습니다.",
+      "use_ko": "정보 손실 위험 검증",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Retrieve exact values from an authoritative record",
+      "example_en": "The agent would retrieve exact values from an authoritative record before preparing the reconciliation report.",
+      "translation_ko": "Agent는 대사 보고서를 작성하기 전에 권위 있는 원본 기록에서 정확한 값을 조회하도록 설계하겠습니다.",
+      "use_ko": "요약과 원본의 역할 분리",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Measure task completion after context transitions",
+      "example_en": "We would measure task completion after context transitions, including cases where an early exception becomes relevant again.",
+      "translation_ko": "초기에 발생한 예외가 다시 중요해지는 사례를 포함해 문맥 전환 후 업무 완수 여부를 측정하겠습니다.",
+      "use_ko": "장기 실행 회귀 평가",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant when comparing compaction policies on the same workflow histories and model version.",
+      "translation_ko": "동일 업무 이력과 모델 버전으로 압축 정책을 비교할 때 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "통제된 비교 실험; 12월 28일 제공 표현의 3일 복습",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "임원 / 비전공 현업 — 45초 브리핑",
+      "example_en": "I would test context compaction before expanding the context budget of our reconciliation assistant. As the agent reviews more documents, earlier exchanges and tool results accumulate. Compaction replaces part of that history with a shorter representation so the agent can continue. It may omit a detail that matters later, so exact amounts and unresolved discrepancies should remain in an authoritative record. We would compare completed cases, missed exceptions, and total processing cost before deciding whether to deploy it.",
+      "translation_ko": "대사 지원 Agent의 문맥 예산을 늘리기 전에 문맥 압축을 시험하겠습니다. 검토 문서가 많아지면 이전 대화와 도구 결과가 누적됩니다. 압축은 이력의 일부를 짧은 표현으로 대체해 업무를 이어가도록 합니다. 나중에 중요한 정보가 빠질 수 있으므로 정확한 금액과 미해결 불일치는 원본 기록에 남겨야 합니다. 업무 완수 건, 누락 예외, 총 처리 비용을 비교한 뒤 배포 여부를 결정하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "기술팀",
+      "example_en": "We would preserve versioned case records outside the context window, compact at defined boundaries, and test whether the next model call reconstructs the required task state without losing mandatory constraints.",
+      "translation_ko": "버전이 관리된 업무 기록은 문맥 밖에 보존하고 정의된 경계에서 압축한 뒤 다음 모델 호출이 필수 제약을 잃지 않고 필요한 업무 상태를 재구성하는지 시험하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 물류기업에서 선적 지연 클레임을 조사하는 Agent가 여러 차례의 메일·문서 조회 후 문맥 한도에 가까워진다. 초기에 합의된 예외 조항이 최종 판단에 영향을 주지만 압축 후 그 조항이 보존되는지는 미확인이다. 운영 책임자는 문맥 예산 확대, 문맥 압축, 외부 사건 기록과 압축의 병용 중 어떤 접근을 먼저 시험할지 결정해야 한다. 실제 예외 누락률, 비용, 원본 조회 가능성은 미확인이다.",
+    "question_en": "Our shipment-claim assistant is approaching its context limit, and an exception agreed early in the investigation may affect the final decision. Would you expand the context budget, introduce compaction, or combine compaction with an external case record, and what evidence would change your recommendation?",
+    "required_expression": "Carry forward task-relevant state in a more compact representation",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄(약 40~70단어): 1 확인 질문, 2 잠정 가설, 3 첫 쟁점과 검증 근거, 4 별도 쟁점과 반증 기준, 5 조건부 권고와 우선 검증. E1과 E2~E6 중 하나를 사용한다. 문맥 축소와 원본 기록 보존을 구분하고 사실·가정을 분리한다. 가지의 중복·누락을 확인한 후 원고 없이 결론→작동 원리·근거→실무 판단 순서로 최대 1분 브리핑한다. 어떤 조건에서 권고를 바꿀지 직접 설명한다."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Anthropic Applied AI / Engineering",
+      "authors": [
+        "Prithvi Rajasekaran",
+        "Ethan Dixon",
+        "Carly Ryan",
+        "Jeremy Hadfield"
+      ],
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "type": "official engineering article",
+      "published": "2025-09-29",
+      "updated": null,
+      "accessed_on": "2026-12-31",
+      "supports": "Compaction 및 Structured note-taking 절: 요약 기반 문맥 축소, 중요 정보 손실 위험, 외부 기록과의 차이."
+    },
+    {
+      "id": "S2",
+      "organization": "OpenAI Engineering",
+      "authors": [
+        "Bo Xu",
+        "Danny Zhang",
+        "Rohit Arunachalam"
+      ],
+      "title": "From model to agent: Equipping the Responses API with a computer environment",
+      "url": "https://openai.com/index/equip-responses-api-computer-environment/",
+      "type": "official engineering article",
+      "published": "2026-03-11",
+      "updated": null,
+      "accessed_on": "2026-12-31",
+      "supports": "When the context window gets full: compaction 절: 축약된 상태 표현과 기존 문맥의 일부를 다음 호출에 전달하는 구현."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2026-12-31 두 공식 HTML 원문의 관련 본문과 저자·게시일을 확인했다. 두 자료는 공식 엔지니어링 설명이며 동료심사 논문이 아니다. 수정일 미확인. 사례·평가·시각화는 가상 설계이고 성능 측정값은 사용하지 않았다.",
+  "review_of": [
+    "nsi-2026-12-28"
+  ],
+  "lesson_path": "learning/lessons/2026/12/2026-12-31.md"
+}
