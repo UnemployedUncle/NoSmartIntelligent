@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2026-12-31",
+  "last_lesson_date": "2027-01-01",
   "lessons": [
+    {
+      "lesson_id": "nsi-2027-01-01",
+      "date": "2027-01-01",
+      "topic": "Dynamic speculation lookahead — adapting draft length to verification payoff",
+      "core_expression": "Adjust the draft length dynamically before target-model verification",
+      "primary_source": "Intel Labs / Hugging Face",
+      "markdown_path": "learning/lessons/2027/01/2027-01-01.md",
+      "record_path": "learning/records/2027/01/2027-01-01.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2026-12-31",
       "date": "2026-12-31",

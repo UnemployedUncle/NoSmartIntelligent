@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2027-01-01",
+  "date": "2027-01-01",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2027.01.01 (금) — Dynamic Speculation Lookahead",
+  "topic": "Dynamic speculation lookahead — adapting draft length to verification payoff",
+  "term": {
+    "en": "Dynamic speculation lookahead",
+    "abbreviation": null,
+    "ko": "동적 추측 길이 조절(풀이)",
+    "definition_ko": "추측 디코딩의 각 반복에서 보조 모델이 제안할 후보 토큰 수를 고정하지 않고 실행 중 조절하는 추론 최적화 방식입니다. 예를 들어 보조 모델의 다음 토큰 예측 확신이 낮아지면 초안 생성을 일찍 멈추고 대상 모델의 검증으로 전환할 수 있습니다.",
+    "distinction_ko": "초안 모델의 토큰 확신은 실제 대상 모델의 수용 여부와 동일하지 않습니다. 확신은 초안 길이를 결정하는 신호일 뿐이며, 최종 토큰은 대상 모델의 검증·수정 규칙으로 결정해야 합니다. 정확한 검증 규칙을 유지하는 경우에만 원래 디코딩의 출력 분포 보존을 기대할 수 있습니다.",
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "core_expression": "Adjust the draft length dynamically before target-model verification",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Adjust the draft length dynamically before target-model verification",
+      "example_en": "Dynamic speculation lookahead adjusts the draft length dynamically before target-model verification.",
+      "translation_ko": "동적 추측 길이 조절은 대상 모델의 검증 전에 후보 토큰 수를 실행 중 조절합니다.",
+      "use_ko": "기술 정의.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Stop drafting when token confidence falls below a threshold",
+      "example_en": "We would stop drafting when the assistant model's token confidence falls below a threshold.",
+      "translation_ko": "보조 모델의 토큰 확신이 임계값 아래로 내려가면 초안 생성을 중단하겠습니다.",
+      "use_ko": "신뢰도 기반 초안 제어 설계.",
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Discard the unaccepted suffix after the first rejection",
+      "example_en": "The verifier discards the unaccepted suffix after the first rejection and resumes from the corrected prefix.",
+      "translation_ko": "검증기는 최초 거절 이후 수용되지 않은 뒷부분을 버리고 수정된 접두부에서 생성을 재개합니다.",
+      "use_ko": "표준 선형 추측 디코딩의 거절 처리.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Weigh the accepted tokens against the cost of drafting and verification",
+      "example_en": "We would weigh the accepted tokens against the cost of drafting and verification before increasing the maximum draft length.",
+      "translation_ko": "최대 초안 길이를 늘리기 전에 수용된 토큰 수와 초안 생성·검증 비용을 함께 고려하겠습니다.",
+      "use_ko": "추론 최적화의 절충관계.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Account for changes in serving load",
+      "example_en": "We would account for changes in serving load because the best draft length can vary with batch size.",
+      "translation_ko": "최적 초안 길이가 배치 크기에 따라 달라질 수 있으므로 서비스 부하 변화를 고려하겠습니다.",
+      "use_ko": "운영 조건별 적용 판단.",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Hold the evaluation conditions constant",
+      "example_en": "We would hold the evaluation conditions constant when comparing fixed and adaptive draft lengths on the same prompts and request loads.",
+      "translation_ko": "동일 프롬프트와 요청 부하에서 고정 길이와 동적 길이를 비교해 평가 조건을 일정하게 유지하겠습니다.",
+      "use_ko": "통제된 실험 설계; 12월 31일 제공 표현의 1일 복습.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "executive (45-second briefing)",
+      "example_en": "I would test adaptive draft lengths before increasing GPU capacity for our report-writing assistant. A lightweight model proposes several tokens, and the main model verifies them together. When the lightweight model becomes less confident, we can switch to verification earlier rather than drafting a long sequence that may be discarded. This does not guarantee a faster service: drafting and verification both consume resources. We should compare response times, throughput, and cost at normal and peak demand, then adopt the policy only if it meets our service requirements.",
+      "translation_ko": "보고서 작성 지원 도구의 GPU를 증설하기 전에 동적 초안 길이를 시험하겠습니다. 경량 모델이 여러 토큰을 제안하면 주 모델이 한꺼번에 검증합니다. 경량 모델의 확신이 낮아지면 버려질 수 있는 긴 초안을 계속 생성하는 대신 일찍 검증으로 전환할 수 있습니다. 초안 생성과 검증 모두 자원을 사용하므로 속도 개선은 보장되지 않습니다. 평시와 최대 부하에서 응답 시간·처리량·비용을 비교해 서비스 요건을 충족할 때만 채택하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "audience": "technical team",
+      "example_en": "We would benchmark target-only decoding, fixed lookahead, and confidence-based lookahead with the same target model and exact verification rule, recording accepted draft tokens, draft and verification latency, p95 end-to-end latency, and throughput under several request loads.",
+      "translation_ko": "동일한 대상 모델과 정확한 검증 규칙으로 대상 모델 단독 디코딩, 고정 길이, 확신 기반 동적 길이를 비교하고 여러 요청 부하에서 수용된 초안 토큰 수, 초안·검증 지연, p95 전체 지연 및 처리량을 기록하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 전자상거래 기업이 상품 문의 답변 Agent에서 고정 길이 추측 디코딩을 운영합니다. 평시에는 응답이 빨라졌다는 보고가 있지만 프로모션 기간에는 p95 지연이 늘어났습니다. 운영 책임자는 고정 길이 유지, 동적 초안 길이 조절, 또는 추측 디코딩 비활성화 중 무엇을 먼저 검토할지 결정해야 합니다. 실제 부하별 수용 토큰 수, 초안·검증 시간, 대기 시간 및 서비스 목표는 미확인입니다.",
+    "question_en": "Our product-support assistant became faster with fixed-length speculative decoding at normal load, but tail latency increased during promotions. Would you keep the fixed policy, adapt the draft length, or disable speculation first? What evidence would change your recommendation?",
+    "required_expression": "Adjust the draft length dynamically before target-model verification",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄, 약 40~70단어: 1) 권고를 바꿀 확인 질문 1개, 2) 잠정 가설 1개, 3) 첫 이슈트리 가지와 검증 근거, 4) 별도 가지(필요하면 세 번째 가지 포함)와 반증 기준, 5) 잠정 권고·우선 검증. 핵심 E1과 E2~E6 중 하나를 변형해 사용하고, 원고 없이 최대 1분 브리핑으로 설명하세요. 초안 토큰 확신을 실제 정답률이나 검증 수용률과 혼동하지 말고, 지연 증가의 원인과 비용을 검증할 조건을 명시하세요. 수치는 가정하지 말고 권고가 바뀌는 조건을 제시하세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "Intel Labs / Hugging Face",
+      "authors": [
+        "Jonathan Mamou",
+        "Oren Pereg",
+        "Joao Gante",
+        "Lewis Tunstall",
+        "Daniel Korat",
+        "Nadav Timor",
+        "Moshe Wasserblat"
+      ],
+      "title": "Faster Assisted Generation with Dynamic Speculation",
+      "url": "https://huggingface.co/blog/dynamic_speculation_lookahead",
+      "type": "official engineering blog",
+      "published": "2024-10-08",
+      "updated": null,
+      "accessed_on": "2027-01-01",
+      "supports": [
+        "Speculative Decoding",
+        "Dynamic Speculative Decoding: confidence-based stopping and fixed-length baseline"
+      ]
+    },
+    {
+      "id": "S2",
+      "organization": "NVIDIA Technical Blog",
+      "authors": [
+        "Tiyasa Mitra",
+        "Maximilian Golub",
+        "Maor Ashkenazi",
+        "Samkit Jain",
+        "Nidhi Bhatia",
+        "Bita Darvish Rouhani"
+      ],
+      "title": "Co-Designing AI Models Using Speculative Decoding for Faster LLM Inference",
+      "url": "https://developer.nvidia.com/blog/?p=122024",
+      "type": "official engineering blog",
+      "published": "2026-09-02",
+      "updated": null,
+      "accessed_on": "2027-01-01",
+      "supports": [
+        "What is speculative decoding?",
+        "Selecting the optimal draft length: drafting and verification cost, batch size and acceptance length"
+      ]
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2027-01-01 두 공식 HTML 글의 저자 본문 확인. S1의 동적 길이 결정과 S2의 길이별 비용·부하 조건을 교차 확인. 두 자료는 엔지니어링 글이며 연구 성능 수치를 인용하지 않음. 수정일 미확인. 예문, 예시 수치 및 업무 사례는 코치의 가상 설계이며 실제 성능 시험이 아님.",
+  "review_of": [
+    "nsi-2026-12-31"
+  ],
+  "lesson_path": "learning/lessons/2027/01/2027-01-01.md"
+}
