@@ -3,8 +3,18 @@
   "managed_by": "no-smart-intelligent",
   "timezone": "Asia/Seoul",
   "archive_started_on": "2026-10-25",
-  "last_lesson_date": "2027-01-01",
+  "last_lesson_date": "2027-01-02",
   "lessons": [
+    {
+      "lesson_id": "nsi-2027-01-02",
+      "date": "2027-01-02",
+      "topic": "Inference goodput — SLO-compliant request throughput",
+      "core_expression": "Measure throughput in terms of requests that meet the service objectives",
+      "primary_source": "NVIDIA Technical Blog",
+      "markdown_path": "learning/lessons/2027/01/2027-01-02.md",
+      "record_path": "learning/records/2027/01/2027-01-02.json",
+      "source_verification": "verified"
+    },
     {
       "lesson_id": "nsi-2027-01-01",
       "date": "2027-01-01",

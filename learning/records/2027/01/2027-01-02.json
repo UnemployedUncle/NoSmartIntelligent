@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "managed_by": "no-smart-intelligent",
+  "lesson_id": "nsi-2027-01-02",
+  "date": "2027-01-02",
+  "timezone": "Asia/Seoul",
+  "title": "No Smart Intelligent | 2027.01.02 (토) — Inference Goodput",
+  "topic": "Inference goodput — SLO-compliant request throughput",
+  "term": {
+    "en": "Inference goodput",
+    "abbreviation": null,
+    "ko": "추론 유효 처리량(풀이)",
+    "definition_ko": "오늘은 AIPerf의 요청 단위 정의를 채택합니다. 추론 서비스에서 정해진 관측 구간 동안 정상 완료되고 모든 설정된 서비스 수준 목표(SLO)를 만족한 요청의 초당 건수입니다. 지연 제한과 측정 구간이 명시되어야 비교할 수 있습니다.",
+    "distinction_ko": "Request throughput은 정상 완료된 전체 요청의 초당 건수인 반면 goodput은 그중 SLO를 충족한 요청만 셉니다. 지연 기준만 설정하면 답변의 사실 정확성이나 Agent 업무 완수까지 보장하지 않습니다. DistServe 연구 해설의 최대 지속 가능 요청률은 별도 부하 탐색과 최소 충족률 기준이 필요한 용량 지표이며, 특정 관측 구간에서 측정한 goodput과 동일하지 않습니다.",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "core_expression": "Measure throughput in terms of requests that meet the service objectives",
+  "expressions": [
+    {
+      "id": "E1",
+      "role": "core",
+      "pattern_en": "Measure throughput in terms of requests that meet the service objectives",
+      "example_en": "Inference goodput measures throughput in terms of successfully completed requests that meet all the configured service objectives.",
+      "translation_ko": "추론 유효 처리량은 설정된 서비스 목표를 모두 충족하며 정상 완료된 요청을 기준으로 처리량을 측정합니다.",
+      "use_ko": "개념 정의",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "E2",
+      "role": "extension",
+      "pattern_en": "Count only requests that satisfy all configured latency thresholds",
+      "example_en": "We would count only requests that satisfy all configured latency thresholds when calculating goodput for a document assistant.",
+      "translation_ko": "문서 지원 도구의 goodput을 계산할 때 설정된 모든 지연 임계값을 충족하는 요청만 집계하겠습니다.",
+      "use_ko": "집계 조건 설명",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E3",
+      "role": "extension",
+      "pattern_en": "Include failed requests in the attainment denominator",
+      "example_en": "We would include failed requests in the attainment denominator so that dropped traffic does not inflate the reported success fraction.",
+      "translation_ko": "실패한 요청을 충족률의 분모에 포함해 누락된 트래픽 때문에 보고된 충족률이 부풀려지지 않게 하겠습니다.",
+      "use_ko": "분모 및 실패 처리 설명",
+      "source_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "E4",
+      "role": "extension",
+      "pattern_en": "Compare serving configurations under the same service objectives",
+      "example_en": "We would compare serving configurations under the same service objectives and representative request mix.",
+      "translation_ko": "동일한 서비스 목표와 대표적인 요청 구성에서 서비스 설정을 비교하겠습니다.",
+      "use_ko": "공정한 운영 대안 비교",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "E5",
+      "role": "extension",
+      "pattern_en": "Identify the load at which service objectives are no longer met",
+      "example_en": "We would identify the load at which the required fraction of SLO-compliant requests is no longer met.",
+      "translation_ko": "SLO 충족 요청의 요구 비율을 더 이상 달성하지 못하는 부하를 찾겠습니다.",
+      "use_ko": "부하 시험과 용량 한계 진단",
+      "source_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "E6",
+      "role": "extension",
+      "pattern_en": "Account for changes in serving load",
+      "example_en": "We would account for changes in serving load when interpreting goodput during normal operations and demand spikes.",
+      "translation_ko": "평시와 수요 급증 시 goodput을 해석할 때 서비스 부하의 변화를 고려하겠습니다.",
+      "use_ko": "2027-01-01 제공 표현의 1일 복습",
+      "source_ids": [
+        "S1",
+        "S3"
+      ]
+    }
+  ],
+  "audience_examples": [
+    {
+      "audience": "executive",
+      "example_en": "I would evaluate our document assistant on goodput, not raw throughput alone. Completing more requests is valuable only if the responses arrive within the service targets that users need. We would count successful requests that meet every latency threshold and divide that count by elapsed time. We would also track the fraction of attempted requests that meet those targets, including failures in the denominator. If the new configuration increases compliant throughput without breaching our quality or cost requirements, we should consider deploying it.",
+      "translation_ko": "문서 지원 도구를 단순 처리량이 아니라 goodput으로 평가하겠습니다. 사용자가 필요로 하는 서비스 목표 내에 응답이 도착해야 처리 건수 증가가 가치가 있습니다. 모든 지연 임계값을 충족하며 정상 완료된 요청 수를 경과 시간으로 나누고, 실패를 분모에 포함한 전체 시도 대비 충족률도 추적하겠습니다. 품질·비용 요건을 지키면서 유효 처리량이 늘면 배포를 고려하겠습니다.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "audience": "technical",
+      "example_en": "We would replay identical arrival traces, compute goodput as the number of successful requests satisfying every per-request latency constraint divided by elapsed benchmark time, and sweep offered load while tracking attainment and error rates separately.",
+      "translation_ko": "동일한 요청 도착 기록을 재생하고 모든 요청별 지연 제약을 충족한 정상 요청 수를 측정 시간으로 나눠 goodput을 계산하며, 유입 부하를 변화시키면서 충족률과 오류율을 별도로 추적하겠습니다.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    }
+  ],
+  "exercise": {
+    "scenario_ko": "가상의 공급망 기업에서 긴 보고서 생성과 짧은 재고 조회 요청을 함께 처리하는 LLM 서비스를 운영합니다. 배치 설정 변경 후 정상 완료 요청 수가 증가했지만 현업은 재고 조회가 늦어졌다고 보고합니다. 어떤 조치를 먼저 할지 결정해야 합니다. 요청 유형별 지연 목표, 부하, 오류율, 비용, 업무 품질은 아직 미확인입니다.",
+    "question_en": "Our supply-chain assistant completes more requests after a batching change, but inventory users report slower responses. What would you measure before deciding whether to keep the new configuration, and what evidence would change your recommendation?",
+    "required_expression": "Measure throughput in terms of requests that meet the service objectives",
+    "optional_expression_ids": [
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "answer_guide_ko": "영어 5줄(약 40~70단어): 1 확인 질문 2 잠정 가설 3 첫 쟁점과 검증 근거 4 독립적인 쟁점과 반증 기준 5 조건부 권고와 우선 검증. E1과 E2~E6 중 하나를 변형해 사용하고 5줄을 토대로 원고 없이 최대 1분 브리핑. 판단 기준과 대안의 절충관계를 먼저 밝히고, 확인된 사실·가설·검증을 구분합니다. 처리량과 goodput, 지연과 업무 정확성을 혼동하지 말고 미확인 수치를 만들지 마세요."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "organization": "NVIDIA Technical Blog",
+      "authors": [
+        "Jesse Gu",
+        "Ryan McCormick",
+        "Akshatha Kamath"
+      ],
+      "title": "When to Use Encode-Prefill-Decode Disaggregation to Accelerate Multimodal Model Serving",
+      "url": "https://developer.nvidia.com/blog/when-to-use-encode-prefill-decode-disaggregation-to-accelerate-multimodal-model-serving/",
+      "type": "engineering_blog",
+      "published": "2026-09-09",
+      "updated": null,
+      "accessed_on": "2027-01-02",
+      "supports": "Test environment 및 What factors determine the benefits 절: 동일 지연 기준에서의 goodput 비교와 부하 의존성. 성능 수치는 인용하지 않음."
+    },
+    {
+      "id": "S2",
+      "organization": "NVIDIA AIPerf",
+      "authors": [],
+      "title": "AIPerf Metrics Reference",
+      "url": "https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference",
+      "type": "technical_reference",
+      "published": null,
+      "updated": null,
+      "accessed_on": "2027-01-02",
+      "supports": "Goodput Metrics 및 General Metrics 절(v0.15.0): 모든 SLO를 충족한 요청 수/측정 시간, 실패 요청을 포함한 충족률, 요청 처리량 정의."
+    },
+    {
+      "id": "S3",
+      "organization": "Hao AI Lab / UC San Diego",
+      "authors": [
+        "Junda Chen",
+        "Yinmin Zhong",
+        "Shengyu Liu",
+        "Yibo Zhu",
+        "Xin Jin",
+        "Hao Zhang"
+      ],
+      "title": "Throughput is Not All You Need: Maximizing Goodput in LLM Serving using Prefill-Decode Disaggregation",
+      "url": "https://haoailab.com/blogs/distserve/",
+      "type": "research_blog",
+      "published": "2024-03-17",
+      "updated": null,
+      "accessed_on": "2027-01-02",
+      "supports": "Background: Throughput vs. Goodput 절: 서비스 목표를 반영하는 처리량, 최대 지속 요청률과 측정 구간 내 유효 처리량의 구분. 연구 성능 수치 미인용."
+    }
+  ],
+  "source_verification": "verified",
+  "verification_notes": "2027-01-02 세 공식 HTML 자료의 관련 본문 확인. S1은 NVIDIA 저자 본문(Test environment 등), S2는 AIPerf 지표 정의, S3는 연구자 해설로 확인했으며 논문 성능 수치는 인용하지 않음. 수정일 및 S2 게시일·개인 저자는 미확인. 예시는 가상 계산이고 실제 시스템 성능 시험 없음. 2027-01-01의 부하 고려 표현을 복습하여 단순 속도에서 SLO 기반 처리량 판단으로 확장. 사용자 답변/숙달 기록은 공개 저장하지 않음.",
+  "review_of": [
+    "nsi-2027-01-01"
+  ],
+  "lesson_path": "learning/lessons/2027/01/2027-01-02.md"
+}

@@ -7,6 +7,7 @@
 <!-- NSI:LESSONS:START -->
 | 날짜 | 용어·주제 | 핵심 표현 | 주 출처 | 본문 | JSON |
 | --- | --- | --- | --- | --- | --- |
+| 2027-01-02 | Inference goodput — SLO-compliant request throughput | Measure throughput in terms of requests that meet the service objectives | NVIDIA Technical Blog | [학습 카드](2027/01/2027-01-02.md) | [JSON](../records/2027/01/2027-01-02.json) |
 | 2027-01-01 | Dynamic speculation lookahead — adapting draft length to verification payoff | Adjust the draft length dynamically before target-model verification | Intel Labs / Hugging Face | [학습 카드](2027/01/2027-01-01.md) | [JSON](../records/2027/01/2027-01-01.json) |
 | 2026-12-31 | Context compaction — preserving task state within a limited context window | Carry forward task-relevant state in a more compact representation | Anthropic Engineering | [학습 카드](2026/12/2026-12-31.md) | [JSON](../records/2026/12/2026-12-31.json) |
 | 2026-12-30 | Activation checkpointing (AC) — trading retained activation memory for recomputation | Recompute intermediate activations instead of retaining them | PyTorch Foundation | [학습 카드](2026/12/2026-12-30.md) | [JSON](../records/2026/12/2026-12-30.json) |
